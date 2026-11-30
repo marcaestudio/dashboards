@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SANAUTOS · Dashboard de gestión y producción creativa</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14202e;--muted:#64707d;--line:#e3e6ea;--a:#0b4f8a;--b:#2f8fce;--c:#9cc9ea;--warn:#c2410c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+header{background:var(--ink);color:#fff;padding:22px 28px}
+header h1{margin:0;font-size:20px;letter-spacing:.02em}
+header p{margin:4px 0 0;color:#b8c2cc;font-size:13px}
+main{max-width:1240px;margin:0 auto;padding:20px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:4px}
+select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+button{cursor:pointer;background:var(--a);color:#fff;border-color:var(--a)}
+button.ghost{background:#fff;color:var(--a)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card h2{font-size:15px;margin:0 0 2px}
+.card .sub{font-size:12px;color:var(--muted);margin:0 0 12px}
+.chart{position:relative;height:300px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.over{color:var(--warn);font-weight:600}.under{color:var(--muted)}
+.tag{font-size:11px;background:#fde68a;color:#78350f;border-radius:4px;padding:1px 5px;margin-left:4px}
+footer{color:var(--muted);font-size:12px;padding:10px 20px 30px;max-width:1240px;margin:0 auto}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.kpi .v{font-size:24px}}
+@media print{.filters button{display:none}body{background:#fff}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SANAUTOS · Dashboard de gestión y producción creativa</h1>
+  <p>Marca Estudio · Datos de la hoja «Tráfico Sanautos», corte al <span id="corte"></span> · Alcance del fee (sin solicitudes cargadas a otras bolsas)</p>
+</header>
+<main>
+  <div class="filters">
+    <label>Desde<select id="fDesde"></select></label>
+    <label>Hasta<select id="fHasta"></select></label>
+    <label>Propietario<select id="fOwn"></select></label>
+    <label>Unidad de negocio<select id="fUni"></select></label>
+    <label>Marca<select id="fMarca"></select></label>
+    <button class="ghost" id="reset">Limpiar filtros</button>
+    <button id="print">Exportar PDF</button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="grid">
+    <div class="card"><h2>Operación mensual</h2><p class="sub">Solicitudes, conceptos gráficos y piezas por mes</p><div class="chart"><canvas id="cMes"></canvas></div></div>
+    <div class="card"><h2>Cumplimiento contractual</h2><p class="sub">Piezas producidas frente al alcance de <span id="alc"></span> piezas/mes</p><div class="chart"><canvas id="cCump"></canvas></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Consumo por propietario</h2><p class="sub">Piezas por propietario y mes</p><div class="chart"><canvas id="cOwn"></canvas></div></div>
+    <div class="card"><h2>Producción por tipo</h2><p class="sub">Piezas por tipo, según la clasificación de la hoja</p><div class="chart"><canvas id="cTipo"></canvas></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Detalle mensual</h2><p class="sub">Diferencia = piezas − alcance contratado</p><table id="tMes"></table></div>
+    <div class="card"><h2>Detalle por propietario</h2><p class="sub">Participación sobre las piezas del período filtrado</p><table id="tOwn"></table></div>
+  </div>
+</main>
+<footer id="foot"></footer>
+<script>
+const RAW={"generado":"2026-11-30","fuente":"Tráfico Sanautos (Google Sheets)","alcance":120,"parcial":["Diciembre"],"owners":["Andrea","Diana","Juan Giraldo","Paola Triana","Viviana Lozano"],"tipos":["PV Multimarca","PV Renault","PV Toyota","Seguros","Tramites","Usados Multimarca","VN Citroën","VN DSFK","VN GWM","VN Multimarca","VN Renault","VN Subaru","VN Suzuki","VN Toyota"],"r":[[3,12,1,1,4],[3,0,3,9,4],[3,12,1,3,4],[3,0,1,3,4],[3,0,1,3,4],[3,0,1,3,4],[3,12,6,18,4],[3,6,6,18,4],[3,0,1,6,4],[3,0,1,6,4],[3,0,1,22,4],[3,3,5,15,4],[3,12,1,12,4],[3,0,1,3,4],[3,1,1,4,3],[3,1,1,4,3],[3,1,1,4,3],[3,1,1,4,3],[3,9,1,2,3],[3,1,1,4,3],[3,8,1,3,3],[3,1,1,4,3],[3,10,1,4,3],[3,10,1,4,3],[3,8,1,3,3],[3,2,1,1,2],[4,0,4,36,4],[4,0,1,9,4],[4,0,1,9,4],[4,12,3,9,4],[4,6,5,15,4],[4,12,1,3,4],[4,6,1,1,4],[4,0,25,78,4],[4,9,5,15,4],[4,6,1,2,4],[4,6,7,21,4],[4,12,5,15,4],[4,2,1,3,2],[4,5,1,3,2],[4,2,1,3,2],[4,2,1,3,2],[4,2,1,3,2],[4,2,1,3,2],[4,2,1,1,2],[4,5,1,3,2],[4,1,1,3,0],[4,1,1,3,0],[4,1,1,3,0],[4,8,1,3,3],[4,8,1,3,3],[4,11,1,4,3],[4,11,1,4,3],[4,11,1,4,3],[4,10,1,4,1],[4,10,1,4,1],[4,1,1,3,1],[4,1,1,3,1],[4,10,1,3,1],[4,1,1,3,1],[4,1,1,3,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,2,12,0],[5,10,1,2,1],[5,1,1,2,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,1,2,1],[5,10,2,8,1],[5,10,1,4,1],[5,10,1,1,1],[5,10,1,4,1],[5,5,1,3,2],[5,5,1,3,2],[5,11,1,3,3],[5,7,1,2,3],[5,11,1,3,3],[5,8,1,3,3],[5,11,1,3,3],[5,11,1,3,3],[5,8,1,3,3],[5,11,2,6,3],[5,7,1,3,3],[5,8,1,2,3],[5,8,11,22,3],[5,11,1,3,3],[5,0,1,4,3],[5,0,1,2,4],[5,3,1,3,4],[5,4,1,3,4],[5,6,2,6,4],[5,0,27,106,4],[5,12,7,20,4],[5,6,5,15,4],[6,10,1,2,1],[6,1,1,3,1],[6,10,1,8,1],[6,10,2,6,1],[6,1,1,3,1],[6,1,1,3,1],[6,10,2,6,1],[6,10,2,6,1],[6,10,2,6,1],[6,10,2,6,1],[6,10,2,6,1],[6,10,2,6,1],[6,1,1,2,1],[6,10,1,4,1],[6,1,1,4,1],[6,1,1,3,1],[6,1,1,3,1],[6,1,9,27,1],[6,10,1,3,1],[6,1,1,3,1],[6,10,1,4,1],[6,1,1,3,1],[6,1,1,3,1],[6,1,1,3,1],[6,10,1,4,1],[6,1,1,3,1],[6,13,1,3,2],[6,5,1,3,2],[6,5,1,3,2],[6,5,1,3,2],[6,5,1,3,2],[6,13,1,3,2],[6,2,1,1,2],[6,2,1,4,2],[6,2,1,4,2],[6,2,1,5,2],[6,2,1,4,2],[6,7,1,3,3],[6,11,1,3,3],[6,7,1,3,3],[6,11,1,3,3],[6,12,2,5,4],[6,6,2,5,4],[6,3,7,21,4],[6,12,2,5,4],[6,0,1,6,4],[6,12,1,3,4],[6,3,1,4,4],[6,6,5,15,4],[6,12,5,15,4],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,2,1,3,2],[7,12,1,3,4],[7,0,2,9,4],[7,0,2,9,4],[7,0,2,9,4],[7,0,2,9,4],[7,9,3,9,4],[7,6,1,3,4],[7,6,1,3,4],[7,1,1,3,1],[7,1,1,3,1],[7,1,1,3,1],[7,1,1,3,1],[7,1,1,3,1],[7,1,1,3,1],[7,1,1,1,1],[7,1,1,3,1],[7,11,1,3,3],[7,11,1,3,3],[7,7,1,3,3],[7,8,1,3,3],[7,11,1,3,3],[7,8,1,3,3],[7,7,1,3,3],[7,7,1,3,3],[8,6,5,15,4],[8,12,6,18,4],[8,3,10,30,4],[8,3,1,3,4],[8,5,1,4,2],[8,13,1,5,2],[8,10,2,6,1],[8,10,1,2,1],[8,10,1,6,1],[8,10,1,9,1],[8,10,1,3,1],[8,11,1,1,3],[8,11,1,1,3],[8,8,1,1,3],[8,7,1,3,3],[8,7,1,2,3],[8,8,1,2,3],[8,7,1,3,3],[9,12,7,21,4],[9,0,2,6,4],[9,6,1,3,4],[9,0,6,27,4],[9,0,2,42,4],[9,0,2,18,4],[9,5,1,6,2],[9,2,1,5,2],[9,2,1,5,2],[9,2,1,5,2],[9,2,1,5,2],[9,2,1,5,2],[9,9,1,3,3],[9,9,1,3,3],[9,9,1,3,3],[9,9,1,3,3],[9,9,1,3,3],[9,7,1,3,3],[9,1,1,3,1],[9,1,1,3,1],[9,1,1,3,1],[9,1,1,3,1],[9,10,1,9,1],[9,2,1,5,2],[9,2,1,5,2],[9,2,1,5,2],[9,2,1,1,2],[9,2,1,3,2],[9,2,1,3,2],[9,2,1,3,2],[10,6,5,15,4],[10,12,7,21,4],[10,6,1,3,4],[10,12,1,3,4],[10,12,1,3,4],[10,6,1,1,4],[10,12,1,3,4],[10,6,1,4,4],[10,6,1,4,4],[10,6,1,4,4],[10,10,1,3,1],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,9,1,3,3],[10,5,1,5,2],[10,2,1,5,2],[10,2,1,5,2],[10,6,1,1,4],[10,6,1,5,4],[10,12,1,5,4],[10,10,2,6,1],[10,0,1,3,4],[10,9,1,3,4],[10,10,2,2,1],[10,2,1,1,2],[10,6,1,12,4],[10,12,1,12,4],[11,6,1,12,4],[11,12,1,12,4],[11,1,1,3,1],[11,1,1,3,1],[11,1,1,3,1],[11,1,1,3,1],[11,6,6,18,4],[11,12,7,21,4],[11,3,5,15,4],[11,0,6,27,4],[11,9,1,3,3],[11,9,1,3,3],[11,9,1,3,3],[11,8,1,3,3],[12,8,1,3,3],[12,8,1,3,3],[12,11,1,3,3],[12,7,1,3,3],[12,9,1,3,3],[12,9,1,3,3],[12,11,1,3,3],[12,9,1,3,3],[12,10,1,1,1],[12,10,1,1,1],[12,10,1,1,1],[12,10,1,1,1],[12,5,1,3,2],[12,2,1,1,2],[12,2,1,1,2],[12,13,1,3,2],[12,2,1,3,2],[12,13,1,3,2],[12,13,1,3,2],[12,2,1,3,2],[12,2,1,3,2],[12,2,1,3,2],[12,2,1,1,2],[12,2,1,1,2],[12,4,1,3,4],[12,6,1,1,4],[12,12,1,1,4],[12,5,1,3,2]]};
+const DATA={...RAW,rows:RAW.r.map(([m,t,c,p,o])=>{const tipo=RAW.tipos[t];const unidad=tipo.startsWith('VN')?'VN':tipo.startsWith('PV')?'PV':tipo.split(' ')[0];const marca=/^(VN|PV) /.test(tipo)?tipo.slice(3):(tipo.startsWith('Usados')?'Multimarca':'—');return{m,tipo,unidad,marca,c,p,own:RAW.owners[o]}})};
+const MESES=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const PAL=['#0b4f8a','#2f8fce','#9cc9ea','#e07a2f','#6b7a8a','#3aa17e','#b54a7a','#c9a227','#5b5fc7','#8c564b','#17becf','#7f7f7f'];
+const fmt=n=>n.toLocaleString('es-CO');
+const $=id=>document.getElementById(id);
+const months=[...new Set(DATA.rows.map(r=>r.m))].sort((a,b)=>a-b);
+const uniq=k=>[...new Set(DATA.rows.map(r=>r[k]))].sort();
+function fill(sel,opts,all){sel.innerHTML=(all?`<option value="">${all}</option>`:'')+opts.map(o=>`<option value="${o.v??o}">${o.t??o}</option>`).join('')}
+fill($('fDesde'),months.map(m=>({v:m,t:MESES[m]})));fill($('fHasta'),months.map(m=>({v:m,t:MESES[m]})));
+$('fHasta').value=months[months.length-1];
+fill($('fOwn'),uniq('own'),'Todos');fill($('fUni'),uniq('unidad'),'Todas');fill($('fMarca'),uniq('marca'),'Todas');
+$('corte').textContent=new Date(DATA.generado+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+$('alc').textContent=DATA.alcance;
+$('foot').innerHTML=`Fuente: ${DATA.fuente}. Instantánea generada el ${DATA.generado}; no se actualiza sola. Los totales salen de la suma de las filas de cada pestaña mensual. Solicitudes, conceptos y piezas se cuentan por separado. Meses marcados «parcial» aún están en curso.`;
+let charts={};
+function chart(id,cfg){charts[id]?.destroy();charts[id]=new Chart($(id),cfg)}
+const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#eef0f2'}}}};
+function render(){
+  let d=+$('fDesde').value,h=+$('fHasta').value;if(d>h)[d,h]=[h,d];
+  const o=$('fOwn').value,u=$('fUni').value,mk=$('fMarca').value;
+  const R=DATA.rows.filter(r=>r.m>=d&&r.m<=h&&(!o||r.own===o)&&(!u||r.unidad===u)&&(!mk||r.marca===mk));
+  const ms=months.filter(m=>m>=d&&m<=h);
+  const by=(arr,k)=>arr.reduce((a,r)=>{(a[r[k]]??={s:0,c:0,p:0});a[r[k]].s++;a[r[k]].c+=r.c;a[r[k]].p+=r.p;return a},{});
+  const bm=by(R,'m');const per=m=>bm[m]||{s:0,c:0,p:0};
+  const S=R.length,C=R.reduce((a,r)=>a+r.c,0),P=R.reduce((a,r)=>a+r.p,0);
+  const lbl=m=>MESES[m]+(DATA.parcial.includes(MESES[m])?' (parcial)':'');
+  const full=ms.filter(m=>!DATA.parcial.includes(MESES[m]));
+  const avg=full.length?Math.round(full.reduce((a,m)=>a+per(m).p,0)/full.length):0;
+  const filtered=o||u||mk;
+  const exceso=full.reduce((a,m)=>a+(per(m).p-DATA.alcance),0);
+  $('kpis').innerHTML=[
+    ['Solicitudes',fmt(S),`${ms.length} meses`],
+    ['Conceptos gráficos',fmt(C),S?`${(C/S).toFixed(1)} por solicitud`:''],
+    ['Piezas producidas',fmt(P),C?`${(P/C).toFixed(1)} por concepto`:''],
+    ['Promedio mensual de piezas',fmt(avg),'meses completos'],
+    filtered?['Cumplimiento','—','Solo aplica sin filtros de propietario, unidad o marca']:
+     ['Diferencia acumulada vs alcance',(exceso>0?'+':'')+fmt(exceso),`${full.length} meses completos × ${DATA.alcance} piezas`]
+  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  chart('cMes',{type:'bar',data:{labels:ms.map(lbl),datasets:[
+    {label:'Solicitudes',data:ms.map(m=>per(m).s),backgroundColor:PAL[2]},
+    {label:'Conceptos',data:ms.map(m=>per(m).c),backgroundColor:PAL[1]},
+    {label:'Piezas',data:ms.map(m=>per(m).p),backgroundColor:PAL[0]}]},options:base});
+  chart('cCump',{type:'bar',data:{labels:ms.map(lbl),datasets:[
+    {type:'line',label:'Alcance contratado',data:ms.map(()=>DATA.alcance),borderColor:'#14202e',borderDash:[5,4],pointRadius:0,borderWidth:2},
+    {label:'Piezas producidas',data:ms.map(m=>per(m).p),backgroundColor:ms.map(m=>per(m).p>DATA.alcance&&!filtered?'#e07a2f':PAL[0])}]},options:base});
+  const owners=Object.entries(by(R,'own')).sort((a,b)=>b[1].p-a[1].p).map(x=>x[0]);
+  chart('cOwn',{type:'bar',data:{labels:ms.map(lbl),datasets:owners.map((w,i)=>({label:w,data:ms.map(m=>R.filter(r=>r.m===m&&r.own===w).reduce((a,r)=>a+r.p,0)),backgroundColor:PAL[i%PAL.length]}))},
+    options:{...base,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,grid:{color:'#eef0f2'}}}}});
+  const bt=Object.entries(by(R,'tipo')).sort((a,b)=>b[1].p-a[1].p);
+  chart('cTipo',{type:'bar',data:{labels:bt.map(x=>x[0]),datasets:[{label:'Piezas',data:bt.map(x=>x[1].p),backgroundColor:PAL[0]}]},
+    options:{...base,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,grid:{color:'#eef0f2'}},y:{grid:{display:false}}}}});
+  $('tMes').innerHTML='<tr><th>Mes</th><th>Solicitudes</th><th>Conceptos</th><th>Piezas</th><th>Cumplimiento</th><th>Diferencia</th></tr>'+
+    ms.map(m=>{const x=per(m),df=x.p-DATA.alcance,pc=Math.round(x.p/DATA.alcance*100),par=DATA.parcial.includes(MESES[m]);
+      return `<tr><td>${MESES[m]}${par?'<span class="tag">parcial</span>':''}</td><td>${x.s}</td><td>${x.c}</td><td>${x.p}</td>`+
+      (filtered?'<td>—</td><td>—</td>':`<td>${pc}%</td><td class="${df>0?'over':'under'}">${df>0?'+':''}${df}</td>`)+'</tr>'}).join('')+
+    `<tr><th>Total</th><th>${S}</th><th>${C}</th><th>${P}</th><th></th><th></th></tr>`;
+  const bo=by(R,'own');
+  $('tOwn').innerHTML='<tr><th>Propietario</th><th>Solicitudes</th><th>Conceptos</th><th>Piezas</th><th>Participación</th></tr>'+
+    owners.map(w=>`<tr><td>${w}</td><td>${bo[w].s}</td><td>${bo[w].c}</td><td>${bo[w].p}</td><td>${P?(bo[w].p/P*100).toFixed(1):0}%</td></tr>`).join('');
+}
+['fDesde','fHasta','fOwn','fUni','fMarca'].forEach(id=>$(id).addEventListener('change',render));
+$('reset').onclick=()=>{$('fDesde').value=months[0];$('fHasta').value=months[months.length-1];['fOwn','fUni','fMarca'].forEach(i=>$(i).value='');render()};
+$('print').onclick=()=>window.print();
+render();
+</script>
+</body>
+</html>
