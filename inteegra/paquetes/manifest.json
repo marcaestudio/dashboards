@@ -1,0 +1,114 @@
+{
+ "generado": "2026-12-09T10:50:36-05:00",
+ "zona_horaria": "America/Bogota",
+ "colecciones": {
+  "kpis": {
+   "archivo": "kpis.json",
+   "registros": 12,
+   "version": "340285feb3",
+   "origen": "dashboard/base/kpis.json"
+  },
+  "fronts": {
+   "archivo": "fronts.json",
+   "registros": 6,
+   "version": "42d8ee7101",
+   "origen": "dashboard/base/fronts.json"
+  },
+  "plan": {
+   "archivo": "plan.json",
+   "registros": 40,
+   "version": "13c945f5cd",
+   "origen": "dashboard/base/plan.json"
+  },
+  "people": {
+   "archivo": "people.json",
+   "registros": 9,
+   "version": "667e2fc6d8",
+   "origen": "dashboard/base/people.json"
+  },
+  "sources": {
+   "archivo": "sources.json",
+   "registros": 13,
+   "version": "3ae48425c8",
+   "origen": "dashboard/base/sources.json"
+  },
+  "accounts": {
+   "archivo": "accounts.json",
+   "registros": 6,
+   "version": "1db8161768",
+   "origen": "dashboard/base/accounts.json"
+  },
+  "deliverables": {
+   "archivo": "deliverables.json",
+   "registros": 7,
+   "version": "5137d823a6",
+   "origen": "dashboard/base/deliverables.json"
+  },
+  "competitors": {
+   "archivo": "competitors.json",
+   "registros": 21,
+   "version": "1b11a63d8e",
+   "origen": "frente2-mercados/competidores.json"
+  },
+  "events": {
+   "archivo": "events.json",
+   "registros": 16,
+   "version": "7426d07a25",
+   "origen": "frente-3-inteligencia-comercial"
+  },
+  "opportunities": {
+   "archivo": "opportunities.json",
+   "registros": 29,
+   "version": "e7b44d5673",
+   "origen": "frente-3-inteligencia-comercial"
+  },
+  "partners": {
+   "archivo": "partners.json",
+   "registros": 13,
+   "version": "037842567a",
+   "origen": "frente-3-inteligencia-comercial"
+  },
+  "content_tasks": {
+   "archivo": "content_tasks.json",
+   "registros": 16,
+   "version": "5220351e76",
+   "origen": "contenidos/parrillas_dic2026_ene2027.json"
+  },
+  "decisions": {
+   "archivo": "decisions.json",
+   "registros": 14,
+   "version": "8730443a49",
+   "origen": "contenidos/parrillas_dic2026_ene2027.json (approvals_pending)"
+  },
+  "metric_snapshots": {
+   "archivo": "metric_snapshots.json",
+   "registros": 80,
+   "version": "db58573c84",
+   "origen": "analitica/plantillas/metric_snapshots.csv"
+  },
+  "posts": {
+   "archivo": "posts.json",
+   "registros": 9,
+   "version": "8c0f4d4eee",
+   "origen": "analitica/plantillas/posts.csv"
+  },
+  "post_metrics": {
+   "archivo": "post_metrics.json",
+   "registros": 9,
+   "version": "017b8cae0b",
+   "origen": "analitica/plantillas/post_metrics.csv"
+  },
+  "audience_segments": {
+   "archivo": "audience_segments.json",
+   "registros": 87,
+   "version": "41c493fcae",
+   "origen": "analitica/plantillas/audience_segments.csv"
+  },
+  "sync_runs": {
+   "archivo": "sync_runs.json",
+   "registros": 1,
+   "version": "e3eec437c2",
+   "origen": "analitica/plantillas/sync_runs.csv"
+  }
+ }
+}
