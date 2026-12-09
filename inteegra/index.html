@@ -268,7 +268,7 @@ const VIEWS=[
  ['calendario','Calendario editorial',['content_tasks','deliverables']],['voceros','Estrategia de voceros',[]],['competidores','Competidores',['competitors']],['eventos','Eventos 2027',['events']],
  ['oportunidades','Oportunidades de mercado',['opportunities','partners','leads']],
  ['plan','Plan de 90 días',['plan']],['frentes','Frentes de trabajo',['fronts','plan']],['equipo','Equipo y voceros',['people','accounts']],
- ['datos','Fuentes y datos',['sources','sync_runs']]];
+ ['datos','Fuentes y datos',['sources','sync_runs'],1]];
 
 const S={pkg:null,ps:{},busy:false,d:{},ok:false,db:null,dl:null,sort:{},cal:'2026-12',err:'',ui:{}};
 for(const k in C)S.d[k]=[];
@@ -291,7 +291,7 @@ const GRP={linea:v=>/telco|telecom|data ?cent|noc\b/i.test(v)?'Telco y Data cent
  est:v=>/^confirmad/i.test(v)?'Confirmado':/^anunciad/i.test(v)?'Anunciado':/^descartad/i.test(v)?'Descartado':/^por verificar|^sede por/i.test(v)?'Por verificar':v};
 const gv=(k,raw)=>(k==='linea'?splitV(raw):k==='voc'?String(raw??'').split(/;|\+|,|\sy\s/).map(x=>x.replace(/\(.*?\)/g,'').replace(/^\s*valida\s+/i,'').trim()):[String(raw??'').trim()]).filter(Boolean).map(x=>(GRP[k]||(y=>y))(x));
 
-const view=()=>{const h=location.hash.slice(1);return VIEWS.find(v=>v[0]===h)||VIEWS[0]};
+const view=()=>{const h=location.hash.slice(1);return VIEWS.find(v=>v[0]===h&&!(v[3]&&S.stat))||VIEWS[0]};
 const badge=v=>v?`<span class="badge b-${esc(String(v).split(' ')[0])}">${esc(v)}</span>`:'<span class="badge b-Pendiente">Sin clasificar</span>';
 const score=o=>{const ks=['puntaje_encaje_30','puntaje_evidencia_25','puntaje_acceso_20','puntaje_potencial_15','puntaje_urgencia_10'],mx=[30,25,20,15,10];if(ks.some(k=>!isNum(o[k])))return isNum(o.puntaje_total)?Math.max(0,Math.min(100,Number(o.puntaje_total))):null;return ks.reduce((a,k,i)=>a+Math.min(mx[i],Math.max(0,Number(o[k]))),0)};
 
@@ -403,11 +403,7 @@ function scopeCard(month){const sc=scope(month);const over=ct=>ct.filter(p=>+p.r
 const V={};
 V.resumen=()=>{const P=period();const k=kpiAll();const withV=k.filter(x=>x.cur.v!==null).length;const fp=frontProgress();const al=alerts();const up=upcoming();
  const mPosts=S.d.content_tasks.filter(p=>(p.fecha||'').startsWith(TODAY.slice(0,7))&&p.es_adaptacion!=='Sí').length;
- return `<div class="hero"><div><h1>${withV?`${withV} de 12 KPI con dato real en el periodo`:'Línea base en construcción: aún no hay datos reales de LinkedIn'}</h1>
- <p>${mPosts} de 8 contenidos planificados este mes · ${S.d.opportunities.filter(o=>o.tema).length} temas de oportunidad en radar · ${S.d.events.length} eventos en agenda.</p>
- <p class="note" style="color:#8fa0a1">Las cifras se calculan solo con datos reales importados (las filas demo se excluyen). N/D significa dato no disponible; cero solo si está confirmado.</p></div>
- <div><h3 style="margin-bottom:10px;color:#fff">Avance por frente</h3><div class="bars">${fp.map(x=>`<div class="bar" title="${x.done} terminadas y ${x.apr} por aprobación de ${x.t} tareas"><span>${esc(x.f.split(' ').slice(1).join(' '))}</span><div class="track" style="display:flex"><div class="fill" style="width:${x.p}%;border-radius:0"></div><div style="width:${x.pa}%;height:100%;background:repeating-linear-gradient(135deg,#FF000088 0 4px,#FF000033 4px 8px)"></div></div><span class="num">${x.done}/${x.t}</span></div>`).join('')}</div><p class="note" style="color:#8fa0a1;margin-top:10px">Barra sólida: tareas terminadas. Rayada: entregadas y por aprobación.</p></div></div>
- <div class="tools"><h2 style="margin:0">Los 12 KPI de LinkedIn</h2><span class="note">${esc(fmtD(P.from))} – ${esc(fmtD(P.to))} (${P.len} días) frente a ${esc(fmtD(P.pfrom))} – ${esc(fmtD(P.pto))} · cuenta: ${esc(P.acc||'sin datos')}</span></div>
+ return `<div class="tools"><h2 style="margin:0">Los 12 KPI de LinkedIn</h2><span class="note">${esc(fmtD(P.from))} – ${esc(fmtD(P.to))} (${P.len} días) frente a ${esc(fmtD(P.pfrom))} – ${esc(fmtD(P.pto))} · cuenta: ${esc(P.acc||'sin datos')}</span></div>
  <div class="grid g4" style="margin-bottom:18px">${k.map(kpiTile).join('')}</div>
  <details class="card" style="margin-top:14px"><summary><b>Diccionario y metas de KPI</b></summary><p class="note">Las metas se fijan con Fabio y Alejandro después de 30–90 días de línea base.</p>${table('kpis',S.d.kpis)}</details>`};
 
@@ -745,10 +741,10 @@ function vocFicha(){const i=Math.max(0,VOC_V.findIndex(v=>v.id===S.vtab));const 
  <h4>Destacados y CTA</h4><p>${esc(v.dest)} CTA principal: ${esc(v.cta)}</p><h4>KPI de calidad</h4><ul>${v.kpi.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
  </div></article>`}
 function vocCruce(){return VOC_X.map(r=>`<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><b>${esc(r[3])}</b></td><td>${esc(r[4])}</td></tr>`).join('')}
-V.voceros=()=>{const nav=[['mapa','Mapa'],['fichas','Fichas por vocero'],['parrilla','Coordinación con la parrilla'],['perfil','Guía de perfil'],['kpi','KPI de calidad'],['amplificacion','Amplificación y WhatsApp'],['fuentes','Fuentes']];
+V.voceros=()=>{const nav=[['mapa','Mapa'],['fichas','Fichas por vocero'],['parrilla','Coordinación con la parrilla'],['perfil','Guía de perfil'],['kpi','KPI de calidad'],['amplificacion','Amplificación y WhatsApp']];
  return `<div class="vx"><div class="hero vx-hero"><div>${VOC_HERO}</div>${VOC_SVG}</div>
  <div class="vx-nav">${nav.map(n=>`<a href="#vx-${n[0]}" data-vx="${n[0]}">${n[1]}</a>`).join('')}</div>
- ${[['mapa',VOC_MAPA],['fichas',VOC_FICHAS],['parrilla',VOC_PARRILLA],['perfil',VOC_PERFIL],['kpi',VOC_KPI],['amplificacion',VOC_AMPLIFICACION],['fuentes',VOC_FUENTES]].map(([k,f])=>`<section class="card vx-sec" id="vx-${k}">${f()}</section>`).join('')}</div>`};
+ ${[['mapa',VOC_MAPA],['fichas',VOC_FICHAS],['parrilla',VOC_PARRILLA],['perfil',VOC_PERFIL],['kpi',VOC_KPI],['amplificacion',VOC_AMPLIFICACION]].map(([k,f])=>`<section class="card vx-sec" id="vx-${k}">${f()}</section>`).join('')}</div>`};
 
 V.calendario=()=>{
  const [y,m]=S.cal.split('-').map(Number);const m2d=new Date(y,m,1);const cal2=m2d.getFullYear()+'-'+pad(m2d.getMonth()+1);
@@ -802,8 +798,7 @@ V.whatsapp=()=>{const r=R('whatsapp_reports');const sum=k=>{const v=r.filter(x=>
  return `<div class="grid g4" style="margin-bottom:10px">${t.map(([l,k])=>`<div class="card kpi">${ico(['chat','eye','chat','cursor','users'][t.findIndex(x=>x[0]===l)],'ic')}<div class="n">${l}</div><div class="v">${nf(sum(k))}</div><div class="m">${new Set(r.map(x=>x.participant)).size} participante(s) · ${r.length} reporte(s)</div></div>`).join('')}</div>
  <p class="note">Datos reportados voluntariamente por cada participante. La suma de vistas no equivale a alcance único. Kit semanal: imagen 9:16, frase breve, CTA y enlace con utm_source=whatsapp y utm_medium=messaging.</p>
  <div class="card">${table('whatsapp_reports',r)}</div>`};
-V.plan=()=>{const r=R('plan');return `<div class="ph" style="margin-bottom:16px">${FASES.map(f=>`<div class="col card"><h2>${f}</h2>${FRENTES.map(fr=>{const t=r.filter(x=>x.fase===f&&x.frente===fr);return t.length?`<h3 style="margin-top:8px;color:var(--teal2)">${esc(fr)}</h3>${t.map(x=>`<div class="task" data-edit="plan:${esc(x._id)}"><b>${esc(x.actividad)}</b><br><span>${esc(x.responsable||'Sin responsable')} · ${esc(x.fin?fmtD(x.fin):'Sin fecha')} · ${esc(x.estado||'Pendiente')}</span></div>`).join('')}`:''}).join('')||'<div class="note">Sin tareas.</div>'}</div>`).join('')}</div>
- <div class="card">${table('plan',r)}</div>`};
+V.plan=()=>{const r=R('plan');return `<div class="ph" style="margin-bottom:16px">${FASES.map(f=>`<div class="col card"><h2>${f}</h2>${FRENTES.map(fr=>{const t=r.filter(x=>x.fase===f&&x.frente===fr);return t.length?`<h3 style="margin-top:8px;color:var(--teal2)">${esc(fr)}</h3>${t.map(x=>`<div class="task" data-edit="plan:${esc(x._id)}"><b>${esc(x.actividad)}</b><br><span>${esc(x.responsable||'Sin responsable')} · ${esc(x.fin?fmtD(x.fin):'Sin fecha')} · ${esc(x.estado||'Pendiente')}</span></div>`).join('')}`:''}).join('')||'<div class="note">Sin tareas.</div>'}</div>`).join('')}</div>`};
 V.frentes=()=>{const fp=frontProgress();return `<div class="grid g3">${FRENTES.map((f,i)=>{const d=S.d.fronts.find(x=>x.codigo===f)||{};const p=fp[i];const tasks=S.d.plan.filter(t=>t.frente===f);
  return `<div class="card"${d._id?` data-edit="fronts:${esc(d._id)}" style="cursor:pointer"`:''}><div class="n" style="display:flex;justify-content:space-between;gap:8px"><h2 style="margin:0">${esc(f)}</h2>${badge(d.estado_dato)}</div>
  <p style="margin:8px 0">${esc(d.objetivo||'Objetivo por definir')}</p><div class="bar"><span>Avance</span><div class="track"><div class="fill" style="width:${p.p}%"></div></div><span class="num">${p.t?p.p+' %':'—'}</span></div>
@@ -842,7 +837,7 @@ function pkgBanner(){const pp=pkgPending();if(!pp.length)return S.pmsg?`<div cla
 // ---------- render ----------
 let raf=0;function render(){cancelAnimationFrame(raf);raf=requestAnimationFrame(doRender)}
 function doRender(){const v=view();
- $('#links').innerHTML=VIEWS.map(x=>{const n=x[2].reduce((a,c)=>a+(c==='opportunities'?S.d[c].filter(o=>o.tema).length:(S.stat&&(c==='partners'||c==='leads'))?0:S.d[c].length),0);return `<a href="#${x[0]}" class="${x===v?'on':''}">${ico(VICO[x[0]])}<span>${x[1]}</span><small>${x[0]==='resumen'?'':n||''}</small></a>`}).join('');
+ $('#links').innerHTML=VIEWS.filter(x=>!x[3]).map(x=>{const n=x[2].reduce((a,c)=>a+(c==='opportunities'?S.d[c].filter(o=>o.tema).length:(S.stat&&(c==='partners'||c==='leads'))?0:S.d[c].length),0);return `<a href="#${x[0]}" class="${x===v?'on':''}">${ico(VICO[x[0]])}<span>${x[1]}</span><small>${x[0]==='resumen'?'':n||''}</small></a>`}).join('');
  $('#title').textContent=v[1];$('#bAdd').hidden=!!S.stat;$('#bSheet').hidden=!S.stat;$('#bSheet').disabled=!!S.sbusy;$('#bSheet').textContent=S.sbusy?'Actualizando…':'Actualizar información';
  const sy=$('#sync');const last=Object.values(S.d).flat().map(r=>r.updated_at||'').sort().pop();const lastSync=[...S.d.sync_runs].map(r=>r.finished_at||r.started_at||'').sort().pop();
  sy.innerHTML=S.stat?`<span class="dot ok"></span><b>Versión pública</b><br>Datos del ${esc(S.pkg&&S.pkg.generado?fmtD(S.pkg.generado.slice(0,10)):'—')}`:S.db===null?'<span class="dot bad"></span>Base de datos no disponible en esta vista.':S.ok?`<span class="dot ok"></span><b>Base de datos conectada</b><br>Última edición: ${esc(last?fmtD(last):'—')}<br>Última importación: ${esc(lastSync?fmtD(lastSync):'ninguna')}<br>Metricool: ${esc((S.d.sources.find(s=>/metricool/i.test(s.nombre||''))||{}).estado||'por verificar')}`:`<span class="dot wait"></span>${esc(S.err||'Conectando con la base de datos…')}`;
