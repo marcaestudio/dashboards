@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T10:50:36-05:00",
+ "generado": "2026-12-09T15:10:27-05:00",
  "zona_horaria": "America/Bogota",
  "colecciones": {
   "kpis": {
@@ -82,8 +82,8 @@
   },
   "metric_snapshots": {
    "archivo": "metric_snapshots.json",
-   "registros": 80,
-   "version": "db58573c84",
+   "registros": 81,
+   "version": "fa5378d198",
    "origen": "analitica/plantillas/metric_snapshots.csv"
   },
   "posts": {
@@ -107,7 +107,7 @@
   "sync_runs": {
    "archivo": "sync_runs.json",
    "registros": 1,
-   "version": "e3eec437c2",
+   "version": "07c8c4ddaf",
    "origen": "analitica/plantillas/sync_runs.csv"
   }
  }
