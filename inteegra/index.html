@@ -51,7 +51,7 @@ main{padding:0 0 60px}
 .head .slash{flex:none;width:22px;background:var(--red);transform:skewX(-18deg);margin:4px 6px 4px 2px}
 .eyebrow{font-family:"Barlow Condensed";font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .subline{font-family:"Barlow Condensed";font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
-.octo{position:absolute;right:max(1.2vw,10px);bottom:-6px;width:clamp(220px,22vw,320px);height:auto;z-index:0;pointer-events:none}
+.octo{position:absolute;right:max(1.2vw,10px);bottom:-6px;width:auto;height:min(340px,calc(100% - 2px));max-width:clamp(220px,22vw,330px);object-fit:contain;object-position:bottom;z-index:0;pointer-events:none}
 .top .actions,.top .filters{margin-right:clamp(230px,23vw,335px)}.top .row{margin-right:clamp(230px,23vw,335px)}
 :root[data-theme=dark] .octo{filter:invert(1)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .octo{filter:invert(1)}}
 .swoosh{position:absolute;right:clamp(240px,24vw,345px);top:16px;width:260px;height:70px;z-index:0;pointer-events:none}
@@ -150,6 +150,21 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:13px}
 .cmpr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cmpr div{display:flex;flex-direction:column;gap:2px;border-top:4px solid var(--line);padding-top:6px}.cmpr span{font-size:11px;color:var(--mute);white-space:nowrap}.cmpr b{font-size:20px;font-weight:800;line-height:1.1}
 .cmpr .cmp-piloto{border-top-color:#FF0000}.cmpr .cmp-gestion{border-top-color:var(--ink)}.cmpr .up{color:var(--ink);font-weight:700}.cmpr .dn{color:var(--crit);font-weight:700}
 @media(max-width:900px){.octo{width:120px;bottom:auto;top:10px}.top .actions,.top .filters{margin-right:0}.top .row{margin-right:125px}}@media(max-width:600px){.octo{width:84px}.top .row{margin-right:88px}}
+.filters[hidden],.filters [hidden]{display:none!important}
+.vx-hero{align-items:center}.vx-hero h1{font-size:clamp(24px,2.6vw,34px);line-height:1.12}.vx-hero p{margin-top:12px}.vx-k{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.vx-chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid #444;color:#ddd}.vx-chip b{color:#FF0000}
+.vx-fig{position:relative;min-height:320px}.vx-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.vx-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.vx-nav a{font-size:13px;font-weight:600;color:var(--ink);border:1.5px solid var(--ink);border-radius:22px;padding:8px 14px;text-decoration:none}.vx-nav a:hover{background:var(--ink);color:var(--bg)}
+.vx-sec{margin-bottom:14px;scroll-margin-top:16px}.vx-sec>p{max-width:90ch}.vx-scroll{overflow-x:auto}.vx table{margin-top:10px}.vx td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vx .pend{background:#fff0f0;color:#c00000;font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;white-space:nowrap}.vx .ok{background:#000;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;white-space:nowrap}.vx .hyp{background:var(--soft);color:var(--ink);border:1px solid var(--ink);font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;white-space:nowrap}
+.vx .legend,.vx .small{font-size:13px;color:var(--mute);margin-top:8px}.vx h3{font-family:"Barlow Condensed";font-weight:800;font-size:20px;margin:18px 0 6px}
+.vx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.vx-tabs button{font-weight:700;min-height:40px;padding:6px 16px;border-radius:22px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}.vx-tabs button[aria-selected=true]{background:#FF0000;border-color:#FF0000;color:#fff}
+.vx-ficha{border:1.5px solid var(--edge);border-radius:14px;padding:18px}.vx-ficha header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline}.vx-ficha h3{margin:0;font-size:26px}.vx-ficha .terr{font-size:16px;max-width:85ch;border-left:4px solid #FF0000;padding-left:12px}
+.vx .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px}.vx .cols h4{font-family:"Barlow Condensed";font-size:16px;font-weight:800;margin:14px 0 4px;color:#FF0000}.vx .cols p,.vx .cols li{font-size:14px}.vx .cols ul{margin:0;padding-left:18px}
+.vx .mix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 4px;border:1px solid var(--ink)}.vx .mix i{display:block;height:100%}.vx .mk{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px}.vx .mk s{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1px solid var(--ink)}
+.vx .headline{background:var(--soft);border-left:4px solid #000;padding:8px 12px;font-size:14px;margin:6px 0;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.vx-copy{font-size:12px;min-height:32px;padding:4px 12px;border-radius:6px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.vx .week{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}.vx .step{border-top:4px solid #FF0000;background:var(--soft);border-radius:8px;padding:12px}.vx .step b{display:block;font-family:"Barlow Condensed";font-size:16px;margin-bottom:4px}.vx .step span{font-size:13px;color:var(--mute)}
+.vx .rules{columns:2 320px;column-gap:36px;padding-left:20px;margin:6px 0 0}.vx .rules li{break-inside:avoid;margin-bottom:8px;font-size:14px}.vx code{font-size:12px;word-break:break-all}
+@media(max-width:900px){.vx-fig{min-height:260px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -177,13 +192,16 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:13px}
         <button class="p" id="bSheet" hidden>Actualizar información</button>
     </div>
     <div class="filters">
-      <label class="f">Desde<input type="date" id="fFrom"></label>
-      <label class="f">Hasta<input type="date" id="fTo"></label>
-      <label class="f">Unidad / línea<select id="fLinea"></select></label>
-      <label class="f">Vocero<select id="fVoc"></select></label>
-      <label class="f">País<select id="fPais"></select></label>
-      <label class="f">Cuenta<select id="fAcc"></select></label>
-      <label class="f">Buscar<input type="search" id="fQ" placeholder="Texto libre"></label>
+      <label class="f" data-fk="from"><span>Desde</span><input type="date" id="fFrom"></label>
+      <label class="f" data-fk="to"><span>Hasta</span><input type="date" id="fTo"></label>
+      <label class="f" data-fk="linea"><span>Unidad</span><select id="fLinea"></select></label>
+      <label class="f" data-fk="voc"><span>Vocero</span><select id="fVoc"></select></label>
+      <label class="f" data-fk="tipo"><span>Tipo</span><select id="fTipo"></select></label>
+      <label class="f" data-fk="fmt"><span>Formato</span><select id="fFmt"></select></label>
+      <label class="f" data-fk="est"><span>Estado</span><select id="fEst"></select></label>
+      <label class="f" data-fk="pais"><span>País</span><select id="fPais"></select></label>
+      <label class="f" data-fk="acc"><span>Cuenta</span><select id="fAcc"></select></label>
+      <label class="f" data-fk="q"><span>Buscar</span><input type="search" id="fQ" placeholder="Texto libre"></label>
       <button class="g" id="fClear">Limpiar filtros</button>
     </div>
   </div>
@@ -243,20 +261,35 @@ for(const k in C){if(!C[k].raw)C[k].f=C[k].f.concat(COMMON)}
 
 const IP={home:'<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',chart:'<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>',brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.9.2 5 2 5 5.4"/>',db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',trend:'<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',pct:'<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',page:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',cursor:'<path d="M5 3l14 7-6 2-2 6z"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
 const ico=(k,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" aria-hidden="true">${IP[k]||IP.chart}</svg>`;
-const VICO={resumen:'home',linkedin:'chart',calendario:'cal',competidores:'target',eventos:'flag',oportunidades:'brief',whatsapp:'chat',plan:'list',frentes:'layers',equipo:'users',datos:'db'};
+const VICO={resumen:'home',linkedin:'chart',calendario:'cal',competidores:'target',eventos:'flag',oportunidades:'brief',whatsapp:'chat',voceros:'users',plan:'list',frentes:'layers',equipo:'users',datos:'db'};
 const KICO={followers_total:'users',followers_net_growth:'trend',followers_growth_rate:'trend',impressions:'eye',unique_reach:'target',er_social:'pct',interactions:'chat',page_views:'page',clicks:'cursor',ctr:'pct',audience_quality:'target',leads:'star'};
 const VIEWS=[
  ['resumen','Resumen ejecutivo',['kpis']],['linkedin','LinkedIn y audiencia',['posts','metric_snapshots','post_metrics','audience_segments']],
- ['calendario','Calendario editorial',['content_tasks','deliverables']],['competidores','Competidores',['competitors']],['eventos','Eventos 2027',['events']],
- ['oportunidades','Oportunidades de mercado',['opportunities','partners','leads']],['whatsapp','WhatsApp',['whatsapp_reports']],
+ ['calendario','Calendario editorial',['content_tasks','deliverables']],['voceros','Estrategia de voceros',[]],['competidores','Competidores',['competitors']],['eventos','Eventos 2027',['events']],
+ ['oportunidades','Oportunidades de mercado',['opportunities','partners','leads']],
  ['plan','Plan de 90 días',['plan']],['frentes','Frentes de trabajo',['fronts','plan']],['equipo','Equipo y voceros',['people','accounts']],
  ['datos','Fuentes y datos',['sources','sync_runs']]];
 
 const S={pkg:null,ps:{},busy:false,d:{},ok:false,db:null,dl:null,sort:{},cal:'2026-12',err:'',ui:{}};
 for(const k in C)S.d[k]=[];
-let F={from:'',to:'',linea:'',voc:'',pais:'',acc:'',q:''};
-try{F=Object.assign(F,JSON.parse(localStorage.getItem('ihub-f')||'{}'))}catch(e){}
-const saveF=()=>{try{localStorage.setItem('ihub-f',JSON.stringify(F))}catch(e){}};
+const F0=()=>({from:'',to:'',linea:'',voc:'',tipo:'',fmt:'',est:'',pais:'',acc:'',q:''});let FV={};let F=F0();
+try{FV=JSON.parse(localStorage.getItem('ihub-fv')||'{}')||{}}catch(e){FV={}}
+const saveF=()=>{try{localStorage.setItem('ihub-fv',JSON.stringify(FV))}catch(e){}};
+const VF={resumen:{f:['from','to','acc'],lbl:{from:'Periodo desde',to:'Periodo hasta'}},linkedin:{f:['from','to','acc'],lbl:{from:'Periodo desde',to:'Periodo hasta'}},
+ calendario:{col:'content_tasks',f:['linea','fmt','est','q'],fld:{linea:'unidad',fmt:'formato',est:'estado'},lbl:{est:'Estado (Trello)'}},
+ voceros:{f:[]},competidores:{col:'competitors',f:['tipo','pais','q'],fld:{tipo:'tipo',pais:'pais_sede'}},
+ eventos:{col:'events',f:['from','to','linea','est','pais','q'],fld:{linea:'unidad_inteegra',est:'estado',pais:'pais'},lbl:{est:'Estado de la fecha'}},
+ oportunidades:{col:'opportunities',f:['linea','voc','fmt','est','q'],fld:{linea:'unidad_inteegra',voc:'vocero_sugerido',fmt:'formato',est:'estado'}},
+ plan:{col:'plan',f:['tipo','voc','est','q'],fld:{tipo:'frente',voc:'responsable',est:'estado'},lbl:{tipo:'Frente',voc:'Responsable'}},
+ frentes:{f:['q']},equipo:{f:['q']},datos:{f:[]}};
+const vfOf=()=>VF[view()[0]]||{f:[]};
+const splitV=v=>String(v??'').split(/;|\s·\s|\s\/\s/).map(x=>x.trim()).filter(Boolean);
+const GRP={linea:v=>/telco|telecom|data ?cent|noc\b/i.test(v)?'Telco y Data center':/industria|transformaci|it\/ot|automatiz|inteligencia operacional/i.test(v)?'Industria y transformación digital':/energ/i.test(v)?'Energía y estrategia':/contrataci|gobierno|p[úu]blic/i.test(v)?'Contratación pública':/ciberseg/i.test(v)?'Ciberseguridad':/sistemas de informaci/i.test(v)?'Sistemas de información':/talento|corporativ|socios/i.test(v)?'Corporativo y talento':/transversal|marca|todas/i.test(v)?'Transversal (marca)':v,
+ fmt:v=>{const h=String(v).split(/\(|\so\s/)[0];return /reel/i.test(h)?'Reel':/video/i.test(h)?'Video':/carrusel|documento/i.test(h)?'Carrusel o documento':/infograf/i.test(h)?'Infografía':/post de texto/i.test(h)?'Post de texto + imagen':/post est|animaci|imagen/i.test(h)?'Post estático':h.trim()},
+ pais:v=>String(v).replace(/\s*\(.*$/,'').replace(/^matriz\s+/i,'').trim(),
+ tipo:v=>{const t=String(v).replace(/_/g,' ');return t.charAt(0).toUpperCase()+t.slice(1)},
+ est:v=>/^confirmad/i.test(v)?'Confirmado':/^anunciad/i.test(v)?'Anunciado':/^descartad/i.test(v)?'Descartado':/^por verificar|^sede por/i.test(v)?'Por verificar':v};
+const gv=(k,raw)=>(k==='linea'?splitV(raw):k==='voc'?String(raw??'').split(/;|\+|,|\sy\s/).map(x=>x.replace(/\(.*?\)/g,'').replace(/^\s*valida\s+/i,'').trim()):[String(raw??'').trim()]).filter(Boolean).map(x=>(GRP[k]||(y=>y))(x));
 
 const view=()=>{const h=location.hash.slice(1);return VIEWS.find(v=>v[0]===h)||VIEWS[0]};
 const badge=v=>v?`<span class="badge b-${esc(String(v).split(' ')[0])}">${esc(v)}</span>`:'<span class="badge b-Pendiente">Sin clasificar</span>';
@@ -267,14 +300,12 @@ const isT=v=>/^(true|1|si|sí|yes)$/i.test(String(v??'').trim());
 const label=v=>PIL[v]||LIN[v]||v;
 const lineMatch=(v,f)=>{const a=norm(label(v)),b=norm(f);return a.includes(b)||b.includes(a)&&a.length>3};
 const real=col=>S.d[col].filter(r=>!isT(r.is_demo));
-function filt(col,rows){const c=C[col];return rows.filter(r=>{
+function filt(col,rows){const c=C[col];const cf=vfOf();const on=k=>cf.f.includes(k)&&F[k];return rows.filter(r=>{
  if(c.raw&&isT(r.is_demo))return false;
- if(F.acc&&c.acc&&r[c.acc]&&r[c.acc]!==F.acc)return false;
- if(c.date&&pd(r[c.date])){if(F.from&&r[c.date]<F.from)return false;if(F.to&&r[c.date]>F.to)return false}
- if(F.linea&&c.linea&&!lineMatch(r[c.linea],F.linea))return false;
- if(F.voc&&c.voc&&!String(r[c.voc]||'').toLowerCase().includes(F.voc.toLowerCase()))return false;
- if(F.pais&&c.pais&&!String(r[c.pais]||'').toLowerCase().includes(F.pais.toLowerCase()))return false;
- if(F.q){const t=F.q.toLowerCase();if(!Object.values(r).some(v=>String(v??'').toLowerCase().includes(t)))return false}
+ if(on('acc')&&c.acc&&r[c.acc]&&r[c.acc]!==F.acc)return false;
+ if(c.date&&pd(r[c.date])&&(cf.f.includes('from'))){if(F.from&&r[c.date]<F.from)return false;if(F.to&&r[c.date]>F.to)return false}
+ if(cf.col===col)for(const k of ['linea','voc','tipo','fmt','est','pais']){if(!on(k))continue;const fl=cf.fld[k];if(!fl)continue;const want=norm(F[k]);if(!gv(k,r[fl]).some(x=>norm(x)===want))return false}
+ if(on('q')){const t=F.q.toLowerCase();if(!Object.values(r).some(v=>String(v??'').toLowerCase().includes(t)))return false}
  return true})}
 const R=col=>filt(col,S.d[col]);
 
@@ -450,6 +481,275 @@ V.linkedin=()=>{const P=period();const sel=S.ui.ser||'followers';const pt=perfil
   return `<div><h3 style="margin-bottom:8px">${esc(d)} <span class="note">${esc(fmtD(last))}</span></h3><div class="bars">${cur.sort((a,b)=>b.followers-a.followers).slice(0,8).map(x=>`<div class="bar"><span>${isT(x.is_target)?'◆ ':''}${esc(x.value)}</span><div class="track"><div class="fill" style="width:${x.followers/den*100}%"></div></div><span class="num">${nf(x.followers/den*100)} %</span></div>`).join('')}</div></div>`}).join('')}</div><p class="note">◆ segmento objetivo.</p>`:'<div class="empty">Sin segmentos de audiencia. Requiere la exportación de datos demográficos de la página.</div>'}</div>
  <details class="card" style="margin-top:14px"><summary><b>Tablas: publicaciones, métricas por post, mediciones y segmentos</b></summary><h3 style="margin:10px 0">Publicaciones</h3>${table('posts',R('posts'))}<h3 style="margin:10px 0">Métricas por post</h3>${table('post_metrics',R('post_metrics'))}<h3 style="margin:10px 0">Mediciones de cuenta</h3>${table('metric_snapshots',R('metric_snapshots'))}<h3 style="margin:10px 0">Segmentos</h3>${table('audience_segments',R('audience_segments'))}</details>`};
 
+const VOC_V=[
+{id:'fabio',n:'Fabio Cuéllar',r:'Cofundador · operaciones y desarrollo de negocios',st:'ok',
+ terr:'La voz de la estrategia y la energía: hacia dónde va Inteegra como integrador consolidado, y por qué la energía es una decisión de continuidad operativa en sitios, plantas y data centers. Su trayectoria con los grandes operadores respalda la visión, sin reemplazar la voz de telco que lidera Jonathan.',
+ aud:'Gerentes generales y directivos de clientes, responsables de energía e infraestructura en industria, utilities y operadores, aliados y fabricantes de energía, colegas del sector.',
+ tono:'Cercano, relacional y de largo plazo. Habla desde la experiencia y la gratitud, sin exagerar. En la reunión comentó que la exposición le genera algo de pudor: por eso su formato principal es video corto guiado por preguntas y textos que Marca Estudio redacta y él ajusta.',
+ mix:[['lid',40],['ten',20],['sol',20],['eve',20]],
+ temas:['Integrar no es revender: el valor de entender el problema completo del cliente','La energía también es una decisión operativa (ENE-04, con comentario propio)','Energía y continuidad: lo que aprendimos operando infraestructura crítica','Mensajes de cierre y apertura de año con William','Agenda de energía 2027: FISE (30 nov) y ExpoSolar, por verificar; Intersolar Europe en seguimiento remoto'],
+ freq:'1 publicación al mes en su perfil (pieza de vocero o adaptación de una corporativa, dentro de los 8) + compartir con comentario 2 piezas de marca al mes + 10 a 15 minutos dos veces por semana para comentar a clientes y aliados.',
+ formatos:'Video 60–90 s con subtítulos; post de texto corto; repost con comentario.',
+ parr:'DIC-02 (repost con comentario), DIC-05 y ENE-01 (videos de socios), ENE-04 (energía, repost con comentario propio), ENE-05 y ENE-07 (amplifica a Jonathan y Lina).',
+ tit:'Cofundador de Inteegra | Estrategia y soluciones de energía para la continuidad operativa | Integración tecnológica para telecomunicaciones, industria y sector público',
+ dest:'Video de cierre 2026; carrusel «¿Qué integramos en Inteegra?»; pieza de energía ENE-04.',
+ cta:'Conversación y contacto directo con aliados.',
+ kpi:['Comentarios de directivos de clientes y aliados','Conexiones cualificadas de responsables de energía e infraestructura','Conversaciones de energía o alianza abiertas'],
+ pend:['Consentimiento para publicar en su perfil','Año de fundación antes de citar los 14 años','Portafolio de energía que se puede comunicar (la web lo presenta como soluciones fotovoltaicas)']},
+{id:'william',n:'William Gutiérrez',r:'Socio · CEO (según su titular de LinkedIn)',st:'ok',
+ terr:'La voz del CEO: rumbo de la compañía, inversión, diversificación del negocio y cultura organizacional, respaldados por su experiencia visible en operación y mantenimiento de telecomunicaciones, redes móviles y 5G, clima y fuerza, energía y logística de ACPM para infraestructura. Es quien puede explicar por qué un integrador con trayectoria en operadores se abre a la industria sin perder solidez.',
+ aud:'Gerentes generales y directivos de operadores, clientes de industria e infraestructura, aliados e inversionistas del sector, líderes internos y talento que evalúa trabajar en Inteegra.',
+ tono:'Sobrio, ejecutivo y humano. Pocas publicaciones, de peso, con una idea clara cada vez. Habla de decisiones y de personas; evita cifras financieras internas salvo autorización expresa.',
+ mix:[['lid',45],['per',25],['sol',15],['eve',15]],
+ temas:['Mensajes de socios de cierre 2026 y apertura 2027 (con Fabio)','Diversificar sin perder foco: de los operadores a la multiindustria','Lo que sostiene un sitio de telecomunicaciones encendido: clima y fuerza, energía y combustible (coordinar con Fabio, dueño de energía)','Cultura organizacional y reconocimiento al equipo (con Talento humano)','Invertir en capacidades: qué busca un integrador para crecer en 2027'],
+ freq:'1 publicación propia cada uno o dos meses (videos de socios incluidos) + compartir con comentario las piezas de cultura y las de telco de Jonathan.',
+ formatos:'Video de socios; post de texto con foto; repost con comentario.',
+ parr:'DIC-05 y ENE-01 (videos de socios); DIC-04 y ENE-08 (amplifica cultura y equipo); DIC-07 y ENE-05 (comenta a Jonathan desde la experiencia en operación y mantenimiento).',
+ tit:'CEO de Inteegra | Integración tecnológica para telecomunicaciones, energía e industria | Operación de infraestructura crítica y crecimiento con visión de largo plazo',
+ alts:['CEO de Inteegra | Operación y mantenimiento de infraestructura telecom, 5G, clima y fuerza y energía | Diversificamos hacia la industria con la experiencia de los operadores','CEO en Inteegra | Integramos soluciones para que la operación de telecomunicaciones, energía e industria no se detenga | Cultura, inversión y crecimiento'],
+ diag:['Ya cumple: perfil verificado y activo, foto profesional, portada con identidad Inteegra («Un experto al servicio de su negocio») y experiencia actual vinculada a la página de Inteegra. Más de 500 contactos.','A mejorar en el titular: empieza con «|», enumera 11 palabras clave sin jerarquía y no nombra a Inteegra junto al cargo. Al comentar, solo se ve el inicio, así que «CEO de Inteegra» debe ir primero.','Conservar como palabras clave de búsqueda: telecomunicaciones, energía, 5G y operación y mantenimiento. El resto (ACPM, inversión, cultura) pasa al «Acerca de».','Por revisar con su permiso (no visible en la captura): «Acerca de», Destacados, descripción del cargo actual y vigencia del lema de la portada frente al manual de marca.'],
+ dest:'Video de apertura 2027; carrusel «¿Qué integramos en Inteegra?»; publicación de cultura y equipo.',
+ cta:'Compartir el mensaje; conversación entre directivos.',
+ kpi:['Comentarios de gerentes generales y directivos de clientes y aliados','Compartidos con comentario de líderes internos y externos','Conexiones cualificadas de directivos de operadores, industria e infraestructura'],
+ pend:['Confirmar que el cargo CEO corresponde a Inteegra (su titular lo menciona sin la empresa)','Confirmar su relación con el sector público mencionada en la reunión','Alcance del tema de energía para no duplicar a Fabio','Consentimiento para publicar en su perfil']},
+{id:'alejandro',n:'Alejandro Tamayo Barrera',r:'Business Development Manager · línea industrial',st:'ok',
+ terr:'La voz de la industria: inteligencia operacional, datos de planta, transformación digital y convergencia IT/OT, llevadas a decisiones que entiende un gerente de operaciones. Acompaña de forma provisional ciberseguridad.',
+ aud:'Gerentes de planta y de operaciones, mantenimiento, ingeniería, responsables IT/OT, CIO y CTO de manufactura, energía, utilities e infraestructura. También supervisores y técnicos que originan la necesidad.',
+ tono:'Analítico y didáctico; abre con una pregunta o una tensión de la operación y explica el valor antes que la tecnología. Fabio destacó que LinkedIn no le es ajeno: puede escribir borradores propios.',
+ mix:[['lid',40],['ten',25],['sol',20],['cas',15]],
+ temas:['Su planta ya produce datos: ¿producen decisiones?','IT y OT ya no pueden trabajar como dos mundos','Seguridad de la operación en infraestructura crítica','Lecturas de HANNOVER MESSE 2027 (5–8 abr, seguimiento remoto)','Propuesta de webinar propio sobre IT/OT e inteligencia operacional'],
+ freq:'2 publicaciones al mes en su perfil, ambas dentro de los 8 originales: 1 pieza de vocero de la parrilla y 1 adaptación en primera persona de una pieza corporativa de industria o ciberseguridad + compartir con comentario las piezas de industria y ciberseguridad; comentar las de energía de Fabio desde el ángulo de planta.',
+ formatos:'Post de texto + imagen; documento PDF de 5 a 6 diapositivas; video corto explicativo.',
+ parr:'DIC-03 y ENE-03 (propias); DIC-02 y ENE-06 (amplifica con comentario); ENE-04 pasa a Fabio.',
+ tit:'Business Development Manager en Inteegra | Transformación digital e inteligencia operacional para la industria | Datos de operación que se convierten en decisiones',
+ dest:'Documento IT/OT (ENE-03); post de inteligencia operacional (DIC-03).',
+ cta:'Responder en comentarios; diagnóstico o conversación directa.',
+ kpi:['% de comentarios de cargos de operación, planta e IT/OT','Solicitudes de conexión de gerentes de industria','Conversaciones de diagnóstico abiertas','Guardados y compartidos con comentario'],
+ pend:['Validar productos y alcance de la línea industrial','Confirmar si asume ciberseguridad']},
+{id:'jonathan',n:'Jonathan Álvarez',r:'Gerente de operaciones',st:'ok',
+ terr:'La voz de telco y data center: la unidad histórica de Inteegra contada desde adentro. Fibra, NOC, monitoreo, data centers, continuidad del servicio y las personas que la sostienen. Es la evidencia de que Inteegra ejecuta, no solo vende.',
+ aud:'Gerentes y jefes de operación de operadores y data centers, ingenieros de infraestructura, NOC y monitoreo, técnicos y supervisores, posibles talentos técnicos.',
+ tono:'Técnico, práctico y orgulloso del equipo. Explica sin jerga innecesaria y reconoce a las personas. Fabio lo describió como alguien capaz de dirigirse a una audiencia.',
+ mix:[['cas',35],['sol',30],['per',25],['ten',10]],
+ temas:['La continuidad no toma vacaciones','Lo que no se ve de un data center','Cómo trabaja un NOC día a día','Reconocimiento a equipos de campo','Vocero de contenido en Andina Link Expo (8–11 mar 2027), con Fabio en la agenda de relaciones'],
+ freq:'1 publicación propia cada dos o tres semanas, con prioridad al video + comentar las piezas de telecom de la página.',
+ formatos:'Video 30–60 s con subtítulos; foto del equipo con texto; repost con comentario.',
+ parr:'DIC-07 y ENE-05 (propias); ENE-08 (amplifica al equipo de campo).',
+ tit:'Gerente de operaciones en Inteegra | Telecomunicaciones y data centers: NOC, fibra y continuidad de infraestructura crítica | Equipos que mantienen la operación encendida',
+ dest:'Video «Lo que no se ve de un data center»; caso del data center si el cliente lo autoriza.',
+ cta:'Comentar; reconocer al equipo; contacto técnico.',
+ kpi:['% de comentarios de perfiles técnicos y de operadores','Visualizaciones completas de video','Solicitudes de contacto técnico','Compartidos por el equipo con comentario'],
+ pend:['Autorización del cliente para el caso del data center','Roadmap de data center','Consentimiento de imagen del personal que aparezca']},
+{id:'lina',n:'Lina Castillo',r:'Líder de contratación pública',st:'ok',
+ terr:'La voz del sector público: Inteegra como integrador de fabricantes con experiencia en conectividad e interventoría, abierto a alianzas para procesos públicos. El objetivo planteado en la reunión es «estar en el radar».',
+ aud:'Empresas que estructuran ofertas para licitaciones TIC, posibles aliados y consorcios, fabricantes con canal público, responsables TIC de entidades (con respeto a las reglas de contratación).',
+ tono:'Directo, colaborativo y riguroso con los requisitos. Habla de alianzas y capacidades, nunca de procesos en curso de forma que pueda afectar la contratación.',
+ mix:[['eve',40],['sol',30],['lid',20],['cas',10]],
+ temas:['En contratación pública, las alianzas correctas abren puertas','Qué aporta un integrador a un consorcio TIC','Lecturas de ANDICOM 2027 (mes confirmado, días por confirmar)','Aprendizajes sobre requisitos y certificaciones que piden los pliegos'],
+ freq:'1 publicación propia al mes desde el 26 de enero + compartir con comentario las piezas de gobierno y alianzas.',
+ formatos:'Post de texto + imagen; video corto de invitación a aliados.',
+ parr:'ENE-07 (propia); piezas de gobierno de febrero en adelante.',
+ tit:'Contratación pública en Inteegra | Integración de soluciones para el sector público | Alianzas para conectividad e interventoría TIC',
+ dest:'Post de alianzas (ENE-07); carrusel «¿Qué integramos en Inteegra?».',
+ cta:'Mensaje directo para explorar alianzas.',
+ kpi:['Mensajes directos de posibles aliados','Conexiones cualificadas de empresas del sector y fabricantes','Comentarios de empresas del sector público y TIC'],
+ pend:['Título exacto que usa en LinkedIn','Proyectos públicos que se pueden mencionar','Roadmap de contratación pública','Consentimiento para publicar y uso de foto']}
+];
+const VOC_X=[
+['7 dic','DIC-01','Encendemos lo que nos conecta','Página','Líderes, repost voluntario'],
+['10 dic','DIC-02','Un fabricante entrega una pieza. Un integrador entrega la solución.','Página','Fabio y Alejandro con comentario propio'],
+['15 dic','DIC-03','Su planta ya produce datos. La pregunta es si producen decisiones.','Alejandro','Página; Fabio comenta'],
+['17 dic','DIC-04','2026 lo construimos juntos','Página','Líderes, colaboradores y William'],
+['21 dic','DIC-05','Gracias por integrarse con nosotros en 2026','Fabio y William (video)','Página en versión corporativa'],
+['22 dic','DIC-06','Felices fiestas, conectados con lo que importa','Página','Voluntario'],
+['29 dic','DIC-07','La continuidad no toma vacaciones','Jonathan','Página; equipo de operación'],
+['31 dic','DIC-08','Bienvenido 2027. Lo que viene se integra.','Página','Voluntario'],
+['5 ene','ENE-01','2027: integrar para crecer','Página (video de socios)','Fabio, William y Alejandro con comentario'],
+['7 ene','ENE-02','¿Qué integramos en Inteegra?','Página','Los cinco voceros; se fija en Destacados'],
+['12 ene','ENE-03','IT y OT ya no pueden trabajar como dos mundos separados','Alejandro','Página; Jonathan comenta'],
+['14 ene','ENE-04','La energía también es una decisión operativa','Página','Fabio con comentario propio (antes Alejandro)'],
+['19 ene','ENE-05','Lo que no se ve de un data center','Jonathan','Página y Fabio'],
+['21 ene','ENE-06','En infraestructura crítica, la seguridad empieza en la operación','Página','Alejandro'],
+['26 ene','ENE-07','En contratación pública, las alianzas correctas abren puertas','Lina Castillo','Página y Fabio'],
+['28 ene','ENE-08','Así se ve integrar','Página','Colaboradores, Jonathan y William']];
+const VOC_HERO=`
+    <h1>Cinco voceros, un mismo integrador: cada perfil abre una conversación que la página sola no alcanza</h1>
+    <p style="margin-top:16px">La página corporativa demuestra capacidad y solidez. Los perfiles de Fabio, William, Alejandro, Jonathan y Lina llevan esa capacidad a sus propios círculos: energía y estrategia, industria, telecomunicaciones y data centers, y contratación pública. Esta guía define qué dice cada uno, con qué ritmo, cómo se cruza con la parrilla de marca y cómo medimos si llegamos a la audiencia correcta.</p>
+    <div class="vx-k">
+      <span class="vx-chip"><b>Propuesta</b> para validar con Fabio (PL-02, hasta 16 dic)</span>
+      <span class="vx-chip">Requiere consentimiento de cada vocero</span>
+      <span class="vx-chip">Sin metas numéricas hasta tener línea base</span>
+    </div>
+  `;
+const VOC_SVG=`<div class="vx-fig" role="img" aria-label="Diagrama orbital: la página Inteegra al centro; Fabio y William en la órbita interna institucional; Alejandro, Jonathan y Lina en la órbita de especialistas; equipos y WhatsApp en el anillo exterior.">
+    <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+      <defs><radialGradient id="core" cx="40%" cy="35%"><stop offset="0" stop-color="#ff5a5a"/><stop offset="1" stop-color="#c00000"/></radialGradient></defs>
+      <ellipse cx="300" cy="210" rx="285" ry="196" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-dasharray="3 7"/>
+      <g class="orb">
+        <circle r="3" cx="15" cy="210" fill="#ffffff"/><circle r="3" cx="585" cy="210" fill="#ffffff"/><circle r="3" cx="300" cy="14" fill="#ffffff"/><circle r="3" cx="300" cy="406" fill="#ffffff"/>
+      </g>
+      <ellipse cx="300" cy="210" rx="215" ry="150" fill="none" stroke="#FF0000" stroke-opacity=".5"/>
+      <ellipse cx="300" cy="210" rx="118" ry="84" fill="none" stroke="#FF0000" stroke-opacity=".8"/>
+      <ellipse cx="300" cy="226" rx="52" ry="10" fill="#000" opacity=".5"/>
+      <circle cx="300" cy="206" r="50" fill="url(#core)"/>
+      <text x="300" y="202" text-anchor="middle" font-weight="600" font-size="17" fill="#ffffff">Inteegra</text>
+      <text x="300" y="222" text-anchor="middle" font-size="12" fill="#ffffff">página</text>
+      <g font-weight="600" font-size="17" fill="#eef6f6">
+        <circle cx="190" cy="168" r="11" fill="#FF0000"/><text x="174" y="150" text-anchor="end">Fabio</text>
+        <circle cx="410" cy="252" r="11" fill="#FF0000"/><text x="426" y="280">William G.</text>
+        <circle cx="110" cy="285" r="11" fill="#ffffff"/><text x="96" y="322" text-anchor="start">Alejandro</text>
+        <circle cx="470" cy="104" r="11" fill="#ffffff"/><text x="486" y="92">Jonathan</text>
+        <circle cx="300" cy="60" r="11" fill="#ffffff"/><text x="320" y="48">Lina Castillo</text>
+      </g>
+      <g font-size="12.5" fill="#bdbdbd">
+        <text x="174" y="132" text-anchor="end">energía y estrategia</text>
+        <text x="426" y="298">visión y solidez</text>
+        <text x="96" y="340">industria · IT/OT</text>
+        <text x="486" y="74">telco · data center</text>
+        <text x="320" y="30">contratación pública</text>
+        <text x="300" y="400" text-anchor="middle" fill="#ffffff">equipos, comerciales y estados de WhatsApp</text>
+      </g>
+    </svg>
+  </div>`;
+const VOC_MAPA=()=>`<h2>Mapa de voceros: quién cubre qué conversación</h2>
+  <p>Unidades confirmadas por Marca Estudio el 9 de diciembre de 2026, antes de la reunión de coordinación de parrillas; roles de la reunión del 1 de diciembre. Lo que no está confirmado aparece marcado.</p>
+  <div class="vx-scroll"><table class="stack">
+    <thead><tr><th>Vocero</th><th>Rol (fuente)</th><th>Territorio</th><th>Unidad de negocio</th><th>Papel en el ecosistema</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fabio Cuéllar</b></td><td>Cofundador; operaciones y desarrollo de negocios</td><td>Energía, estrategia de compañía y trayectoria</td><td>Energía y estrategia (líder)</td><td>Vocero institucional, de energía y aprobador principal de contenidos (con asesoría de Alejandro)</td><td><span class="ok">Confirmado</span></td></tr>
+      <tr><td><b>William Gutiérrez</b></td><td>Socio; CEO según su titular de LinkedIn <span class="pend">confirmar que es CEO de Inteegra</span></td><td>Rumbo de la compañía, inversión, diversificación y cultura; respaldo en operación y mantenimiento telecom, clima y fuerza y energía</td><td>Corporativo</td><td>Vocero institucional junto a Fabio</td><td><span class="ok">Perfil verificado</span></td></tr>
+      <tr><td><b>Alejandro Tamayo Barrera</b></td><td>Business Development Manager; lidera la nueva línea industrial y es el contacto de Inteegra para el servicio</td><td>Transformación digital, inteligencia operacional y convergencia IT/OT en la industria</td><td>Transformación digital e inteligencia operacional en industria (líder)</td><td>Vocero especialista de mayor frecuencia; asesor de aprobación</td><td><span class="ok">Confirmado</span></td></tr>
+      <tr><td><b>Jonathan Álvarez</b></td><td>Gerente de operaciones</td><td>Telecomunicaciones, NOC, data centers, ejecución y equipos técnicos</td><td>Telco y data center (líder)</td><td>Vocero de la unidad telco; valida exactitud y coordina casos de éxito</td><td><span class="ok">Confirmado</span></td></tr>
+      <tr><td><b>Lina Castillo</b></td><td>Líder de contratación pública <span class="pend">título exacto en LinkedIn por confirmar</span></td><td>Sector público, integración y alianzas para licitaciones</td><td>Contratación pública (líder)</td><td>Vocera de la unidad; valida licitaciones y requisitos</td><td><span class="ok">Confirmado</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend">Cambio frente a la versión anterior: la energía pasa a Fabio y las telecomunicaciones quedan en Jonathan como líder de la unidad, no solo en lo operativo. Ciberseguridad sigue sin dueño confirmado; Alejandro la acompaña de forma provisional por afinidad con IT/OT. William no figura en la lista de unidades: se mantiene como vocero institucional. <span class="pend">Validar en la reunión de hoy</span></p>`;
+const VOC_FICHAS=()=>`<h2>Ficha por vocero</h2>
+  <p>Cada ficha reúne rol, territorio, tono, pilares, ritmo, cruce con la parrilla, perfil y KPI. Las frecuencias son propuestas de arranque y se ajustan con la línea base.</p>
+  ${vocFicha()}`;
+const VOC_PARRILLA=()=>`<h2>Cómo se cruzan los perfiles con la parrilla de marca</h2>
+  <p>El ritmo de referencia es de ocho contenidos al mes, dos por semana: uno corporativo y uno de vocero cuando sea viable. Un repost no cuenta como contenido nuevo. Así quedan los voceros en las parrillas ya preparadas.</p>
+  <div class="vx-scroll"><table class="stack">
+    <thead><tr><th>Fecha</th><th>ID</th><th>Pieza</th><th>Publica</th><th>Amplifican</th></tr></thead>
+    <tbody>${vocCruce()}</tbody>
+  </table></div>
+  <h3 style="margin-top:28px">Alcance contratado que enmarca a los voceros</h3>
+  <div class="week">
+    <div class="step"><b>8 contenidos originales al mes</b><span>Dos por semana. Cada original se puede adaptar a la página y a los perfiles de los voceros; publicarlo en ambos no suma contenidos adicionales.</span></div>
+    <div class="step"><b>Hasta 4 videos cortos al mes</b><span>Incluidos dentro de los ocho, con guion, subtítulos y recursos de marca.</span></div>
+    <div class="step"><b>1 grabación mensual en Bogotá</b><span>Hasta tres horas con los voceros. Temas y guiones se definen antes para aprovechar la jornada.</span></div>
+    <div class="step"><b>Hasta 5 piezas gráficas adicionales</b><span>Sencillas, para comunicaciones corporativas o comerciales. Útiles para el kit de WhatsApp o banners de perfil.</span></div>
+  </div>
+  <p class="legend">Lo que exceda este alcance se evalúa y cotiza aparte, con aprobación previa de Inteegra. Cada entregable admite hasta dos rondas de ajustes. Desplazamientos fuera de Bogotá (por ejemplo, Andina Link en Cartagena) no están incluidos.</p>
+  <h3 style="margin-top:28px">Semana tipo</h3>
+  <div class="week">
+    <div class="step"><b>Miércoles 9:00 a. m.</b><span>Reunión de tráfico: se aprueban las piezas de la semana siguiente, incluidos los textos en primera persona.</span></div>
+    <div class="step"><b>Día de la pieza de marca</b><span>La página publica. El vocero de la unidad la comparte con un comentario propio, no un repost vacío.</span></div>
+    <div class="step"><b>Día de la pieza de vocero</b><span>El vocero publica en su perfil. La página comparte con su variante corporativa y otros voceros aportan un comentario con criterio.</span></div>
+    <div class="step"><b>Grabación del mes</b><span>Una sesión de hasta tres horas en Bogotá, agrupando a los voceros del mes: diciembre reúne DIC-05, ENE-01 y DIC-07; enero, ENE-05 y ENE-08 si la locación y los permisos lo permiten.</span></div>
+    <div class="step"><b>Siguiente día hábil</b><span>Sale el kit de WhatsApp adaptado. El vocero responde comentarios y escala lo comercial.</span></div>
+  </div>
+  <p class="small" style="margin-top:12px">Las horas de publicación son hipótesis a probar (America/Bogota). No asumimos reglas universales del algoritmo; las ajustamos con datos propios.</p>`;
+const VOC_PERFIL=()=>`<h2>Guía para optimizar cada perfil</h2>
+  <p>La guía aplica a los cinco. Lo específico de cada persona (titular propuesto y destacados) está en su ficha. Antes de tocar nada, cada vocero autoriza la revisión de su perfil; Marca Estudio propone y el vocero hace o aprueba el cambio.</p>
+  <div class="vx-scroll"><table class="stack">
+    <thead><tr><th>Elemento</th><th>Qué hacer</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td><b>Foto</b></td><td>Retrato reciente, rostro visible, fondo limpio. Ideal: misma sesión fotográfica para los cinco.</td><td>Coherencia de equipo cuando aparecen juntos en la página.</td></tr>
+      <tr><td><b>Imagen de portada</b></td><td>Banner con identidad Inteegra según el manual de marca, en versión por unidad (energía, industria, telco y data center, contratación pública, corporativo), con una frase de valor, no un logo solo.</td><td>Conecta visualmente el perfil con la marca y su línea.</td></tr>
+      <tr><td><b>Titular</b></td><td>Fórmula: cargo confirmado en Inteegra | problema que resuelve | para quién. Sin lista de siglas ni frases genéricas.</td><td>Es lo que se ve en cada comentario: debe explicar en una línea por qué esa persona vale la pena.</td></tr>
+      <tr><td><b>Acerca de</b></td><td>Tres párrafos cortos en primera persona: qué problemas atiende, cómo los aborda Inteegra como integrador y una invitación a conversar. Datos de trayectoria solo si el vocero los confirma.</td><td>Convierte una visita al perfil en contexto y en una razón para escribir.</td></tr>
+      <tr><td><b>Experiencia</b></td><td>Cargo actual vinculado a la página oficial de Inteegra (no a una empresa escrita a mano) con dos o tres líneas sobre su alcance.</td><td>Cada visita al perfil enlaza a la página corporativa.</td></tr>
+      <tr><td><b>Destacados</b></td><td>Dos o tres piezas propias de su territorio y el carrusel «¿Qué integramos en Inteegra?» (ENE-02) cuando se publique.</td><td>Muestra evidencia sin tener que buscarla.</td></tr>
+      <tr><td><b>Habilidades</b></td><td>Priorizar las de su territorio (por ejemplo, NOC o contratación pública) por encima de habilidades genéricas.</td><td>Coherencia entre lo que dice el titular y lo que el perfil respalda.</td></tr>
+      <tr><td><b>Contacto y URL</b></td><td>URL personalizada con su nombre; enlace a inteegra.co con UTM de perfil.</td><td>Permite medir visitas a la web que llegan desde los perfiles.</td></tr>
+      <tr><td><b>Idioma</b></td><td>Español como principal; perfil secundario en inglés para Fabio y Alejandro cuando haya objetivos internacionales.</td><td>El proyecto contempla Latinoamérica y mercado internacional.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small" style="margin-top:10px">UTM de perfil propuesto: <code>utm_source=linkedin&amp;utm_medium=organic_social&amp;utm_campaign=perfil_voceros_2027&amp;utm_content=perfil_[nombre]</code>, coherente con el esquema del documento maestro.</p>`;
+const VOC_KPI=()=>`<h2>KPI de calidad de audiencia: medimos quién llega, no cuántos</h2>
+  <p>Metricool, para perfiles personales, entrega seguidores, impresiones, reacciones, comentarios, compartidos y métricas por publicación, pero no la demografía de la audiencia. Además, solo guarda seguidores desde que se conecta el perfil y recupera unas 12 semanas de publicaciones previas. Por eso la calidad se mide combinando Metricool, la analítica nativa de cada perfil y un registro manual.</p>
+  <div class="vx-scroll"><table class="stack">
+    <thead><tr><th>KPI</th><th>Definición operativa</th><th>Fuente</th><th>Cadencia</th></tr></thead>
+    <tbody>
+      <tr><td><b>Interacción de perfiles objetivo</b></td><td>Comentarios de personas fuera de Inteegra con cargo y sector objetivo ÷ comentarios externos totales × 100</td><td>Registro manual de comentaristas por pieza</td><td>Por pieza; consolidado mensual</td></tr>
+      <tr><td><b>Conexiones cualificadas</b></td><td>Solicitudes de conexión o nuevos seguidores con cargo y sector objetivo en el periodo</td><td>Registro del vocero o de Marca Estudio con su permiso</td><td>Mensual</td></tr>
+      <tr><td><b>Conversaciones abiertas</b></td><td>Mensajes directos o hilos de comentario con intención comercial o de alianza; se separan los calificados</td><td>Registro en leads con origen «perfil + nombre»</td><td>Semanal en tráfico</td></tr>
+      <tr><td><b>Leads atribuidos</b></td><td>Contactos únicos con interés comercial por UTM, CRM u origen declarado</td><td>UTM, formulario o CRM cuando esté autorizado</td><td>Mensual</td></tr>
+      <tr><td><b>Distribución de audiencia</b></td><td>Sector, cargo, ubicación y seniority de quienes ven o siguen el perfil, si la analítica nativa lo muestra</td><td>Captura mensual que comparte el vocero <span class="pend">verificar disponibilidad por perfil</span></td><td>Mensual</td></tr>
+      <tr><td><b>ER social del perfil</b></td><td>(Reacciones + comentarios + compartidos) ÷ impresiones × 100, con sumas del periodo, no promedio por post</td><td>Metricool</td><td>Mensual</td></tr>
+      <tr><td><b>Comentarios internos vs. externos</b></td><td>Proporción de comentarios de colaboradores de Inteegra sobre el total</td><td>Registro manual</td><td>Mensual</td></tr>
+      <tr><td><b>Tráfico desde perfiles</b></td><td>Sesiones web con utm_content=perfil_[nombre] o id de pieza</td><td>GA4 (fase posterior)</td><td>Mensual</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend"><b>Lo que el informe mensual entrega por contrato, para la página y para cada perfil:</b> crecimiento de seguidores, impresiones, alcance, interacciones y tasa de interacción, comparados con la línea base levantada al inicio, más los contenidos y temas con mejor desempeño. Los KPI de calidad de esta tabla complementan ese informe. En perfiles personales, Metricool muestra impresiones únicas por publicación, no un alcance único del periodo: se reporta así, rotulado.</p>
+  <p class="legend">Reglas: los perfiles nunca se suman a la página sin desglose; N/D si no hay dato; las metas se fijan con Fabio y Alejandro después de la línea base de 30 a 90 días (PL-26 y PL-27). Recomendación: conectar los perfiles a Metricool cuanto antes, con consentimiento, para empezar a acumular historial.</p>`;
+const VOC_AMPLIFICACION=()=>`<h2>Reglas de amplificación entre voceros y equipos</h2>
+  <p>La reunión lo planteó como el átomo: los voceros visibles activan sus círculos y los equipos multiplican el alcance hacia mandos medios y técnicos, donde muchas veces nace la necesidad. Estas reglas hacen que esa activación sea genuina y medible.</p>
+  <h3 style="margin-top:18px">Entre voceros en LinkedIn</h3>
+  <ul class="rules">
+    <li><b>Comentar con criterio, no aplaudir.</b> Cada comentario de un vocero en la pieza de otro aporta un dato, una pregunta o una conexión con su unidad. «Excelente» no cuenta.</li>
+    <li><b>Compartir con comentario propio.</b> Un repost sin texto no se considera difusión; Metricool solo cuenta como compartido el que lleva comentario.</li>
+    <li><b>Mensajes cruzados entre unidades.</b> Alejandro conecta NOC con OT en la pieza de Jonathan; Jonathan aporta la mirada de operación en la de Alejandro; Fabio enlaza energía con continuidad operativa en las de ambos y aporta la visión de alianzas en la de Lina.</li>
+    <li><b>Máximo dos voceros por pieza.</b> Que no parezca un grupo coordinado; el resto apoya desde WhatsApp.</li>
+    <li><b>El titular responde primero.</b> El vocero que publica atiende los comentarios en las horas siguientes; lo comercial o sensible se escala (contratación pública a Lina, industria a Alejandro, telco y data center a Jonathan, energía, estrategia y alianzas transversales a Fabio).</li>
+    <li><b>Sin automatización.</b> Nada de grupos de interacción pactada, bots ni mensajes masivos de conexión.</li>
+  </ul>
+  <div class="vx-scroll"><table class="stack" style="margin-top:18px">
+    <thead><tr><th>Cuando publica…</th><th>Comenta o comparte con texto</th><th>Grupo de WhatsApp sugerido</th></tr></thead>
+    <tbody>
+      <tr><td><b>Fabio o William</b></td><td>Alejandro (industria) y Jonathan (operación)</td><td>Líderes con personal a cargo; luego grupos de operación</td></tr>
+      <tr><td><b>Alejandro</b></td><td>Fabio (visión) y Jonathan si hay ángulo NOC u operación</td><td>Industria (comerciales de industria)</td></tr>
+      <tr><td><b>Jonathan</b></td><td>Fabio (trayectoria con operadores) y Alejandro si hay ángulo IT/OT</td><td>Grupos de operación (con reconocimiento del equipo)</td></tr>
+      <tr><td><b>Fabio, en piezas de energía</b></td><td>Alejandro (energía en planta) y Jonathan (energía en sitios y data centers)</td><td>Industria y líderes</td></tr>
+      <tr><td><b>Lina Castillo</b></td><td>Fabio (alianzas) y William si se confirma su relación con el sector público</td><td>Gobierno (público)</td></tr>
+      <tr><td><b>Página Inteegra</b></td><td>Vocero de la unidad de la pieza, con comentario propio</td><td>Según la unidad de la pieza</td></tr>
+    </tbody>
+  </table></div>
+  <p class="legend">Grupos mencionados por Fabio el 1 de diciembre: uno de líderes, entre 10 y 12 de operación, y grupos comerciales de gobierno, privado, público e industria. <span class="pend">Confirmar nombres, administradores y permiso de uso</span></p>
+
+  <h3 style="margin-top:26px">Kit semanal de WhatsApp para los perfiles</h3>
+  <div class="week">
+    <div class="step"><b>Qué lleva</b><span>Imagen vertical 9:16 adaptada (no captura de LinkedIn), frase breve, CTA, enlace con UTM y mensaje sugerido para quien lo quiera reenviar.</span></div>
+    <div class="step"><b>Cómo se distribuye</b><span>Marca Estudio lo entrega al grupo de líderes; cada líder lo pasa a su grupo si quiere. Los comerciales lo usan en estados para sus clientes.</span></div>
+    <div class="step"><b>Enlace</b><span><code>utm_source=whatsapp&amp;utm_medium=messaging&amp;utm_campaign=tema_periodo&amp;utm_content=id_pieza</code></span></div>
+    <div class="step"><b>Qué se registra</b><span>Voluntariamente: quién lo publicó, vistas reportadas, respuestas, clics y contactos útiles. Las vistas sumadas no equivalen a alcance único.</span></div>
+  </div>
+  <p class="small" style="margin-top:12px">Nadie está obligado a compartir. No se capturan contactos sin consentimiento. En piezas con personas del equipo, Talento humano confirma la autorización de imagen.</p>`;
+const VOC_FUENTES=()=>`<h2>Fuentes</h2>
+  <ul class="small" style="padding-left:18px">
+    <li>Transcripción de la reunión inicial, 1 de diciembre de 2026 (69 min): asignación de voceros, grupos de WhatsApp, caso del data center, reunión de tráfico.</li>
+    <li>Cotización 2810★2602 de Marca Estudio, 28 de octubre de 2026: alcance del servicio (8 originales al mes adaptables a marca y voceros, hasta 4 videos, grabación mensual de hasta 3 h en Bogotá, hasta 5 piezas gráficas adicionales, línea base y medición por perfil).</li>
+    <li>Documento maestro de instrucciones v1.0, 7 de diciembre de 2026: secciones 03 (equipo), 06 (contenidos), 07 (LinkedIn y WhatsApp) y 08 (KPI).</li>
+    <li>Confirmación de unidades, líderes y apellido de William Gutiérrez enviada por Marca Estudio el 9 de diciembre de 2026, junto con una captura de su perfil público de LinkedIn (titular, verificación, portada y experiencia): Jonathan Álvarez (telco y data center), Lina Castillo (contratación pública), Fabio Cuéllar (energía y estrategia), Alejandro Tamayo (transformación digital e inteligencia operacional en industria).</li>
+    <li>Parrillas de diciembre 2026 y enero 2027 del proyecto (16 piezas).</li>
+    <li>Registro de personas del tablero (people.json) y plan de 90 días (PL-02, PL-04, PL-26, PL-27).</li>
+    <li>Base de competidores v1 (21 fichas, 7 dic 2026). Las métricas de LinkedIn de competidores siguen N/D.</li>
+    <li>Metricool, métricas de perfiles personales de LinkedIn: <a href="https://help.metricool.com/linkedin-personal-profile-metrics-h3usk">help.metricool.com</a>, consultado el 9 de diciembre de 2026.</li>
+  </ul>
+  <p class="small">Leyenda: <span class="ok">Confirmado</span> acuerdo de reunión o dato verificado · <span class="pend">Por validar</span> pendiente con el responsable · <span class="hyp">Propuesta</span> recomendación de Marca Estudio, sin resultados reales todavía.</p>`;
+const VOC_C={sol:'#FF0000',lid:'#000000',cas:'#8a8a8a',per:'#c8c8c8',ten:'#ff8a8a',eve:'#555555'};
+const VOC_N={sol:'Soluciones y capacidades',lid:'Liderazgo de pensamiento',cas:'Casos y evidencia',per:'Personas y cultura',ten:'Tendencias y educación',eve:'Eventos y alianzas'};
+function vocFicha(){const i=Math.max(0,VOC_V.findIndex(v=>v.id===S.vtab));const v=VOC_V[i];
+ return `<div class="vx-tabs" role="tablist">${VOC_V.map((x,j)=>`<button role="tab" data-vtab="${x.id}" aria-selected="${j===i}">${esc(x.n)}</button>`).join('')}</div>
+ <article class="vx-ficha"><header><div><h3>${esc(v.n)}</h3><div class="note">${esc(v.r)}</div></div><span class="ok">Rol confirmado</span></header>
+ <p class="terr">${esc(v.terr)}</p><div class="cols">
+ <div><h4>Audiencia prioritaria</h4><p>${esc(v.aud)}</p><h4>Tono</h4><p>${esc(v.tono)}</p>
+ <h4>Pilares de contenido <span class="hyp">Propuesta</span></h4><div class="mix">${v.mix.map(m=>`<i style="width:${m[1]}%;background:${VOC_C[m[0]]}" title="${VOC_N[m[0]]} ${m[1]} %"></i>`).join('')}</div>
+ <div class="mk">${v.mix.map(m=>`<span><s style="background:${VOC_C[m[0]]}"></s>${VOC_N[m[0]]} ${m[1]} %</span>`).join('')}</div>
+ <h4>Temas de arranque</h4><ul>${v.temas.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+ <div><h4>Frecuencia <span class="hyp">Propuesta</span></h4><p>${esc(v.freq)}</p><h4>Formatos</h4><p>${esc(v.formatos)}</p><h4>Coordinación con la parrilla</h4><p>${esc(v.parr)}</p>
+ ${v.diag?`<h4>Diagnóstico del perfil actual</h4><ul>${v.diag.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+ <h4>Titular de perfil propuesto</h4><div class="headline"><span>${esc(v.tit)}</span><button class="vx-copy" data-copy="${esc(v.tit)}">Copiar</button></div>${(v.alts||[]).map((t,k)=>`<div class="headline"><span><b>Alternativa ${k+1}:</b> ${esc(t)}</span><button class="vx-copy" data-copy="${esc(t)}">Copiar</button></div>`).join('')}
+ <p class="note">El cargo exacto lo confirma el vocero antes de cambiarlo.</p>
+ <h4>Destacados y CTA</h4><p>${esc(v.dest)} CTA principal: ${esc(v.cta)}</p><h4>KPI de calidad</h4><ul>${v.kpi.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+ </div></article>`}
+function vocCruce(){return VOC_X.map(r=>`<tr><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td><b>${esc(r[3])}</b></td><td>${esc(r[4])}</td></tr>`).join('')}
+V.voceros=()=>{const nav=[['mapa','Mapa'],['fichas','Fichas por vocero'],['parrilla','Coordinación con la parrilla'],['perfil','Guía de perfil'],['kpi','KPI de calidad'],['amplificacion','Amplificación y WhatsApp'],['fuentes','Fuentes']];
+ return `<div class="vx"><div class="hero vx-hero"><div>${VOC_HERO}</div>${VOC_SVG}</div>
+ <div class="vx-nav">${nav.map(n=>`<a href="#vx-${n[0]}" data-vx="${n[0]}">${n[1]}</a>`).join('')}</div>
+ ${[['mapa',VOC_MAPA],['fichas',VOC_FICHAS],['parrilla',VOC_PARRILLA],['perfil',VOC_PERFIL],['kpi',VOC_KPI],['amplificacion',VOC_AMPLIFICACION],['fuentes',VOC_FUENTES]].map(([k,f])=>`<section class="card vx-sec" id="vx-${k}">${f()}</section>`).join('')}</div>`};
+
 V.calendario=()=>{
  const [y,m]=S.cal.split('-').map(Number);const m2d=new Date(y,m,1);const cal2=m2d.getFullYear()+'-'+pad(m2d.getMonth()+1);
  if(!S.calOn)S.calOn=new Set(TPV_G.map(g=>g[0]));const allPosts=R('content_tasks');const posts=allPosts.filter(p=>S.calOn.has(tpvOwner(p)));const evs=R('events');
@@ -546,10 +846,14 @@ function doRender(){const v=view();
  $('#title').textContent=v[1];$('#bAdd').hidden=!!S.stat;$('#bSheet').hidden=!S.stat;$('#bSheet').disabled=!!S.sbusy;$('#bSheet').textContent=S.sbusy?'Actualizando…':'Actualizar información';
  const sy=$('#sync');const last=Object.values(S.d).flat().map(r=>r.updated_at||'').sort().pop();const lastSync=[...S.d.sync_runs].map(r=>r.finished_at||r.started_at||'').sort().pop();
  sy.innerHTML=S.stat?`<span class="dot ok"></span><b>Versión pública</b><br>Datos del ${esc(S.pkg&&S.pkg.generado?fmtD(S.pkg.generado.slice(0,10)):'—')}`:S.db===null?'<span class="dot bad"></span>Base de datos no disponible en esta vista.':S.ok?`<span class="dot ok"></span><b>Base de datos conectada</b><br>Última edición: ${esc(last?fmtD(last):'—')}<br>Última importación: ${esc(lastSync?fmtD(lastSync):'ninguna')}<br>Metricool: ${esc((S.d.sources.find(s=>/metricool/i.test(s.nombre||''))||{}).estado||'por verificar')}`:`<span class="dot wait"></span>${esc(S.err||'Conectando con la base de datos…')}`;
- const opts=(arr,cur,all)=>`<option value="">${all}</option>`+[...new Set(arr.filter(Boolean))].sort().map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
- $('#fLinea').innerHTML=opts(LINEAS,F.linea,'Todas');$('#fVoc').innerHTML=opts(S.d.people.map(p=>p.nombre).concat(S.d.content_tasks.map(p=>p.vocero)),F.voc,'Todos');
- $('#fAcc').innerHTML=opts(real('metric_snapshots').concat(real('posts')).map(x=>x.account_id),F.acc,'Página principal');
- $('#fPais').innerHTML=opts(S.d.competitors.concat(S.d.events,S.d.opportunities).map(x=>x.pais).concat(S.d.leads.map(x=>x.country)),F.pais,'Todos');
+ F=FV[v[0]]=Object.assign(F0(),FV[v[0]]||{});const cf=vfOf();
+ const opts=(arr,cur,all)=>`<option value="">${all}</option>`+[...new Set(arr.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
+ const accs=[...new Set(real('metric_snapshots').concat(real('posts')).map(x=>x.account_id).filter(Boolean))];
+ document.querySelectorAll('.filters [data-fk]').forEach(l=>{const k=l.dataset.fk;let show=cf.f.includes(k);if(k==='acc'&&accs.length<2)show=false;l.hidden=!show;const sp=l.querySelector('span');sp.textContent=(cf.lbl&&cf.lbl[k])||({from:'Desde',to:'Hasta',linea:'Unidad',voc:'Vocero',tipo:'Tipo',fmt:'Formato',est:'Estado',pais:'País',acc:'Cuenta',q:'Buscar'})[k]});
+ const vis=[...document.querySelectorAll('.filters [data-fk]')].some(l=>!l.hidden);document.querySelector('.filters').hidden=!vis;
+ const vals=k=>{const fl=cf.fld&&cf.fld[k];return fl&&cf.col?S.d[cf.col].flatMap(r=>gv(k,r[fl])).filter(x=>k!=='voc'||/^[A-ZÁÉÍÓÚÑ]/.test(x)):[]};
+ $('#fLinea').innerHTML=opts(vals('linea'),F.linea,'Todas');$('#fVoc').innerHTML=opts(vals('voc'),F.voc,'Todos');$('#fTipo').innerHTML=opts(vals('tipo'),F.tipo,'Todos');$('#fFmt').innerHTML=opts(vals('fmt'),F.fmt,'Todos');$('#fEst').innerHTML=opts(vals('est'),F.est,'Todos');
+ $('#fAcc').innerHTML=opts(accs,F.acc,'Página principal');$('#fPais').innerHTML=opts(vals('pais'),F.pais,'Todos');
  $('#fFrom').value=F.from;$('#fTo').value=F.to;if(document.activeElement!==$('#fQ'))$('#fQ').value=F.q;
  const banner=S.stat?`<div class="banner info">Versión pública de solo lectura. Datos publicados el ${esc(S.pkg&&S.pkg.generado?fmtD(S.pkg.generado.slice(0,10)):'—')}${S.sheetCfg?'; '+(['events','competitors','opportunities'].filter(c=>S.sheetCfg[c]).map(c=>SHEET_LBL[c]).join(', ')||'ninguna pestaña')+' se leen de la hoja de Drive':''}.${S.smsg?' '+esc(S.smsg):''}</div>`:S.db===null?'<div class="banner">Esta vista no tiene acceso a la base de datos (sesión cerrada o vista sin permisos). Ábrelo desde claude.ai con tu cuenta para ver y editar los datos.</div>':(!S.ok&&S.err?`<div class="banner">${esc(S.err)}</div>`:'');
  const y=window.scrollY;$('#view').innerHTML=banner+pkgBanner()+V[v[0]]();window.scrollTo(0,y);drawCharts();
@@ -614,7 +918,7 @@ function report(){const L=[];
  const t=L.join('\n');openModal(`<div class="tools"><h2 style="margin:0">Informe</h2><button class="g" data-close>Cerrar</button></div><textarea id="repTxt" style="min-height:50vh">${esc(t)}</textarea><div style="display:flex;gap:8px;margin-top:8px"><button class="p" id="repCopy">Copiar</button><button id="repDl">Descargar .md</button></div>`)}
 
 // ---------- eventos ----------
-document.addEventListener('click',e=>{const cf=e.target.closest('[data-calf]');if(cf){const k=cf.dataset.calf;if(!S.calOn)S.calOn=new Set(TPV_G.map(g=>g[0]));if(k==='_all')S.calOn=new Set(TPV_G.map(g=>g[0]));else if(S.calOn.size===TPV_G.length)S.calOn=new Set([k]);else{S.calOn.has(k)?S.calOn.delete(k):S.calOn.add(k);if(!S.calOn.size)S.calOn=new Set(TPV_G.map(g=>g[0]))}return render()}const ja=e.target.closest('[data-tpv]');if(ja){e.preventDefault();const g=document.getElementById('tpv-'+ja.dataset.tpv);if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return}const t=e.target.closest('[data-edit],[data-new],[data-close],[data-del],[data-sort],[data-csv],#calP,#calN,#bReport,#bCsv,#bAdd,#fClear,#impGo,#pkgGo,#bSheet,#expAll,#repCopy,#repDl');if(!t)return;
+document.addEventListener('click',e=>{const cf=e.target.closest('[data-calf]');if(cf){const k=cf.dataset.calf;if(!S.calOn)S.calOn=new Set(TPV_G.map(g=>g[0]));if(k==='_all')S.calOn=new Set(TPV_G.map(g=>g[0]));else if(S.calOn.size===TPV_G.length)S.calOn=new Set([k]);else{S.calOn.has(k)?S.calOn.delete(k):S.calOn.add(k);if(!S.calOn.size)S.calOn=new Set(TPV_G.map(g=>g[0]))}return render()}const vt=e.target.closest('[data-vtab]');if(vt){S.vtab=vt.dataset.vtab;return render()}const vxa=e.target.closest('[data-vx]');if(vxa){e.preventDefault();const g=document.getElementById('vx-'+vxa.dataset.vx);if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return}const cp=e.target.closest('[data-copy]');if(cp){const t=cp.dataset.copy;Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>{cp.textContent='Copiado'},()=>{cp.textContent='Selecciona y copia'});setTimeout(()=>{cp.textContent='Copiar'},2000);return}const ja=e.target.closest('[data-tpv]');if(ja){e.preventDefault();const g=document.getElementById('tpv-'+ja.dataset.tpv);if(g)g.scrollIntoView({behavior:'smooth',block:'start'});return}const t=e.target.closest('[data-edit],[data-new],[data-close],[data-del],[data-sort],[data-csv],#calP,#calN,#bReport,#bCsv,#bAdd,#fClear,#impGo,#pkgGo,#bSheet,#expAll,#repCopy,#repDl');if(!t)return;
  if(t.dataset.close!==undefined)return closeModal();
  if(t.dataset.edit){const[c,...i]=t.dataset.edit.split(':');return editForm(c,i.join(':'))}
  if(t.dataset.new){const pre=t.dataset.new==='content_tasks'&&S.cal?{fecha:S.cal+'-01',estado:'Pendiente'}:{};return editForm(t.dataset.new,'',pre)}
@@ -625,7 +929,7 @@ document.addEventListener('click',e=>{const cf=e.target.closest('[data-calf]');i
  if(t.id==='bReport')return report();
  if(t.id==='bCsv'){const c=view()[2][0];return offer(`inteegra_${c}_${TODAY}.csv`,toCsv(c,R(c)),'text/csv')}
  if(t.id==='bAdd'){const c=view()[2][0];return editForm(c==='kpis'?'decisions':c,'')}
- if(t.id==='fClear'){F={from:'',to:'',linea:'',voc:'',pais:'',acc:'',q:''};saveF();return render()}
+ if(t.id==='fClear'){FV[view()[0]]=F0();saveF();return render()}
  if(t.id==='impGo')return doImport();
  if(t.id==='pkgGo')return applyPkg();
  if(t.id==='bSheet')return refreshSheet(true);
@@ -640,7 +944,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
  if(id==='kSel'){S.ui.ser=e.target.value;render()}
  if(id==='impCol'){S.ui.imp=e.target.value;impKeys()}
  if(id==='impFile'){const f=e.target.files[0];if(f)f.text().then(t=>{$('#impTxt').value=t;flash(`Archivo «${f.name}» cargado. Revisa la colección y pulsa Importar.`)})}
- const map={fFrom:'from',fTo:'to',fLinea:'linea',fVoc:'voc',fPais:'pais',fAcc:'acc'};if(map[id]){F[map[id]]=e.target.value;saveF();render()}});
+ const map={fFrom:'from',fTo:'to',fLinea:'linea',fVoc:'voc',fTipo:'tipo',fFmt:'fmt',fEst:'est',fPais:'pais',fAcc:'acc'};if(map[id]){F[map[id]]=e.target.value;saveF();render()}});
 let qT;$('#fQ').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value;saveF();render()},250)});
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);if(!S.busy)S.pmsg='';render()});
 
