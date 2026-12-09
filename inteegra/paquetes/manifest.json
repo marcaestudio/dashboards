@@ -71,7 +71,7 @@
   "content_tasks": {
    "archivo": "content_tasks.json",
    "registros": 16,
-   "version": "5220351e76",
+   "version": "77c6cd3323",
    "origen": "contenidos/parrillas_dic2026_ene2027.json"
   },
   "decisions": {
