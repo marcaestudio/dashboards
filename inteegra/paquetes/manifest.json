@@ -58,15 +58,15 @@
   },
   "opportunities": {
    "archivo": "opportunities.json",
-   "registros": 29,
-   "version": "e7b44d5673",
-   "origen": "frente-3-inteligencia-comercial"
+   "registros": 0,
+   "version": "vacio-publico",
+   "origen": "Retirado de la versión pública"
   },
   "partners": {
    "archivo": "partners.json",
-   "registros": 13,
-   "version": "037842567a",
-   "origen": "frente-3-inteligencia-comercial"
+   "registros": 0,
+   "version": "vacio-publico",
+   "origen": "Retirado de la versión pública"
   },
   "content_tasks": {
    "archivo": "content_tasks.json",

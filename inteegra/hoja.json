@@ -1,4 +1,5 @@
 {
   "events": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRrt6OrweskeGnJb7K_PCU3Ublz3d3JmCTqOPwE2ZvhH5j7jQstYPn1FuHI8FbzR8Q4b5tPtQGbCWyh/pub?gid=499461945&single=true&output=csv",
-  "competitors": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRrt6OrweskeGnJb7K_PCU3Ublz3d3JmCTqOPwE2ZvhH5j7jQstYPn1FuHI8FbzR8Q4b5tPtQGbCWyh/pub?gid=152753741&single=true&output=csv"
+  "competitors": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRrt6OrweskeGnJb7K_PCU3Ublz3d3JmCTqOPwE2ZvhH5j7jQstYPn1FuHI8FbzR8Q4b5tPtQGbCWyh/pub?gid=152753741&single=true&output=csv",
+  "opportunities": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRrt6OrweskeGnJb7K_PCU3Ublz3d3JmCTqOPwE2ZvhH5j7jQstYPn1FuHI8FbzR8Q4b5tPtQGbCWyh/pub?gid=1185981744&single=true&output=csv"
 }
