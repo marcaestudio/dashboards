@@ -20,11 +20,13 @@
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Publicar hoy el reel de Navidad y enviarle el link a Lina.",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-00",
      "trello": "https://trello.com/c/3A7DZhjq",
-     "trello_id": "6b22dda6eb3ddb9ae4722776"
+     "trello_id": "6b22dda6eb3ddb9ae4722776",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-16"
     },
     {
      "grupo": "Inteegra",
@@ -411,6 +413,6 @@
   "tablero": "https://trello.com/b/v8pBuLWN/trafico-inteegra",
   "pendientes": "Pendientes del tráfico semanal",
   "completadas": "Tareas completadas del tráfico",
-  "sincronizado": "2026-12-16T18:53:00Z"
+  "sincronizado": "2026-12-16T19:33:00Z"
  }
 }
