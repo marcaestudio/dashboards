@@ -764,7 +764,7 @@ const CONS_SCOPE=[['original','Contenidos originales',8,'Incluye los videos'],['
 const consCat=t=>{t=String(t||'').toLowerCase();return /video|reel/.test(t)?'video':/estado|whats|wsp|historia|story|banner|impreso|flyer|volante|firma|adicional/.test(t)?'adicional':/post|carrusel|infograf|documento|linkedin|publicaci|art[ií]culo/.test(t)?'original':'otro'};
 const consDate=s=>{const m=String(s||'').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?`${m[3]}-${pad(+m[2])}-${pad(+m[1])}`:(pd(s)?String(s).slice(0,10):'')};
 const consNum=v=>{const n=Number(String(v??'').replace(',','.'));return isNaN(n)?0:n};
-async function loadReu(){try{const r=await fetch('paquetes/reuniones.json',{cache:'no-store'});if(r.ok){S.reu=await r.json();render()}}catch(e){}}
+async function loadReu(){try{const r=await fetch('paquetes/reuniones.json?t='+Date.now(),{cache:'no-store'});if(r.ok){S.reu=await r.json();render()}}catch(e){}}
 async function loadCons(){loadReu();try{const r=await fetch('paquetes/consumo.json',{cache:'no-store'});if(r.ok){const j=await r.json();S.cons=j.filas||[];S.consSrc=j;render()}}catch(e){}}
 async function consFromSheet(){const u=S.sheetCfg&&S.sheetCfg.consumo;if(!u||!/^https:\/\/docs\.google\.com\//.test(u))return;try{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const all=parseCsvRaw(await r.text(),',');const hi=all.findIndex(x=>String(x[0]||'').trim()==='Tarea');if(hi<0)return;
  const H=all[hi].map(x=>String(x).trim());const ix=n=>H.indexOf(n);const g=(row,n)=>ix(n)>=0?String(row[ix(n)]??'').trim():'';
@@ -1023,7 +1023,7 @@ function parseFecha(t){t=String(t||'').toLowerCase().replace(/[–—]/g,'-');le
  m=t.match(/^(\d{4}-\d{2}-\d{2})/);if(m)return[m[1],m[1]];return null}
 function sheetRows(txt,map){const all=parseCsvRaw(txt,',');const hi=all.findIndex(r=>String(r[0]||'').trim()==='ID');if(hi<0)throw new Error('no se encontró la fila de encabezados (ID)');
  const h=all[hi].map(x=>String(x||'').trim());return all.slice(hi+1).filter(r=>r.slice(1).some(x=>String(x||'').trim())).map(r=>{const o={};h.forEach((k,i)=>{const f=map[k];if(f){const v=String(r[i]??'').trim();if(v!=='')o[f]=v}});return o})}
-async function refreshSheet(manual){const cfg=S.sheetCfg||{};const cols=Object.keys(SHEET_MAP).filter(c=>cfg[c]&&/^https:\/\/docs\.google\.com\//.test(cfg[c]));if(!cols.length){S.smsg='La hoja aún no está conectada.';render();return}
+async function refreshSheet(manual){if(manual){loadReu();loadCons().then(()=>{if(S.sheetCfg)consFromSheet()})}const cfg=S.sheetCfg||{};const cols=Object.keys(SHEET_MAP).filter(c=>cfg[c]&&/^https:\/\/docs\.google\.com\//.test(cfg[c]));if(!cols.length){S.smsg='La hoja aún no está conectada.';render();return}
  S.sbusy=true;S.smsg='Leyendo la hoja…';render();const res=[];
  for(const col of cols){try{const r=await fetch(cfg[col]+(cfg[col].includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const rows=sheetRows(await r.text(),SHEET_MAP[col]);
   const base=S.base[col]||[];const out=[];const seen=new Set();
