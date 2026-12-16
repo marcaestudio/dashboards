@@ -21,91 +21,129 @@
      "responsable": "Marca Estudio",
      "tarea": "Publicar hoy el reel de Navidad y enviarle el link a Lina.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-00",
+     "trello": "https://trello.com/c/3A7DZhjq",
+     "trello_id": "6b22dda6eb3ddb9ae4722776"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Lina",
      "tarea": "Pasar el reel de Navidad al chat de líderes para que lo repliquen en LinkedIn y en los estados de WhatsApp de los celulares corporativos (prueba piloto).",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-01",
+     "trello": "https://trello.com/c/TeaAVgZT",
+     "trello_id": "6b22dda77d7b3b48949276b6"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Cambiar la miniatura del video de apertura 2027, donde William sale con los ojos cerrados.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-02",
+     "trello": "https://trello.com/c/vKbnsFrj",
+     "trello_id": "6b22dda79d636a4815d36b11"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Agregar la descripción al video de Jonathan y revisar los cortes donde parece mirar hacia un lado.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-03",
+     "trello": "https://trello.com/c/NSXZ6P9d",
+     "trello_id": "6b22dda85a83ed77bc37173f"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Mostrar por el grupo las dos piezas gráficas de Navidad antes de publicarlas.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-04",
+     "trello": "https://trello.com/c/EVQQt8pC",
+     "trello_id": "6b22dda954557ca7a045773e"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Proponer una forma de unificar la pronunciación de «Inteegra» dentro del equipo.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-05",
+     "trello": "https://trello.com/c/n1beAzYB",
+     "trello_id": "6b22dda9b4276b1fc5a63ca7"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Sumar a la estrategia la firma de correo, YouTube y el podcast, y evaluar X para sector público.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-06",
+     "trello": "https://trello.com/c/7w5CZWHT",
+     "trello_id": "6b22ddaa2f57db1ef9617624"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Tomar una foto de la interacción en LinkedIn a hoy y mostrar el comparativo en cada reunión, empezando el 23 dic.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-07",
+     "trello": "https://trello.com/c/hFESP0gZ",
+     "trello_id": "6b22ddaaa587b85a1a4af2d4"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Compartir el documento de estrategia por avances para recibir comentarios en cada reunión.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-08",
+     "trello": "https://trello.com/c/qg0RFAbi",
+     "trello_id": "6b22ddab6b065e77b041344b"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Alejandro y Fabio",
      "tarea": "Definir el tema del primer podcast o live.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-09",
+     "trello": "https://trello.com/c/ZUM0pv0V",
+     "trello_id": "6b22ddab6e96c8289b00ceac"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Lina",
      "tarea": "Revisar los competidores y eventos del sector público en la hoja, con acceso desde su correo personal.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-10",
+     "trello": "https://trello.com/c/fX7O3dCf",
+     "trello_id": "6b22ddcd9243aba9f09554d1"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Jonathan y Rodrigo",
      "tarea": "Revisar los competidores del sector privado.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-16-11",
+     "trello": "https://trello.com/c/wGokHK0i",
+     "trello_id": "6b22ddce7f4b0643e7dd2762"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Carlos",
      "tarea": "Fijar el link del dashboard en el grupo de WhatsApp.",
      "estado": "Hecho",
-     "nota": "Quedó fijado durante la reunión."
+     "nota": "Quedó fijado durante la reunión.",
+     "id": "R-2026-12-16-12",
+     "fecha_hecho": "2026-12-16"
     }
    ]
   },
@@ -129,112 +167,158 @@
      "responsable": "Lina",
      "tarea": "Completar la lista de competidores, sobre todo los de solares y contratación pública (Ambiente Solar, Integral Andina, Smart and Green), y marcar cuáles pueden ser aliados.",
      "estado": "Pendiente",
-     "nota": "El 16 dic Lina aún no tenía acceso a la hoja: Inteegra usa Outlook y la hoja se compartió a Gmail."
+     "nota": "El 16 dic Lina aún no tenía acceso a la hoja: Inteegra usa Outlook y la hoja se compartió a Gmail.",
+     "id": "R-2026-12-09-00",
+     "trello": "https://trello.com/c/9EKRYunD",
+     "trello_id": "6b22ddcecbd93c88a66d789e"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Fabio y Jonathan",
      "tarea": "Sumar los competidores de los procesos con operadores.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-01",
+     "trello": "https://trello.com/c/BQwf8uL5",
+     "trello_id": "6b22ddcf6e9c56e64e75b741"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Todos",
      "tarea": "Validar en el Drive el radar de eventos (Andina Link, Andicom, Andesco, FISE y otros) y definir para cada uno si van con stand, como visitantes, en rueda de negocios o solo con una mención.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-02",
+     "trello": "https://trello.com/c/RES6oUyB",
+     "trello_id": "6b22ddcf006f0c2314de9dd8"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Todos",
      "tarea": "Decir cuáles de las oportunidades de 2027 sirven para comunicar.",
      "estado": "Pendiente",
-     "nota": "El radar de compras públicas se actualiza después del 30 de enero."
+     "nota": "El radar de compras públicas se actualiza después del 30 de enero.",
+     "id": "R-2026-12-09-03",
+     "trello": "https://trello.com/c/VhUDq6uM",
+     "trello_id": "6b22ddd084836e0885501343"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Cada vocero",
      "tarea": "Enviar los temas y fechas que quiere trabajar y agendar una reunión uno a uno para su parrilla y sus estados de WhatsApp.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-04",
+     "trello": "https://trello.com/c/kFXoiTXS",
+     "trello_id": "6b22ddd0e2080318df8faff2"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Jonathan y Nelly (Talento Humano)",
      "tarea": "Preparar la autorización de uso de imagen de los empleados.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-05",
+     "trello": "https://trello.com/c/Uikenli6",
+     "trello_id": "6b22ddd1f6878e576f14e111"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Fabio",
      "tarea": "Formalizar la política de estados de WhatsApp en los celulares corporativos.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-06",
+     "trello": "https://trello.com/c/tZoRBMog",
+     "trello_id": "6b22ddd2976891f0950367de"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Jonathan",
      "tarea": "Enviar el video de cierre de año para editarlo como versión corta para LinkedIn.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-07",
+     "trello": "https://trello.com/c/qGW3g5nZ",
+     "trello_id": "6b22ddd24e4c2aea59b063b1"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Grabar el mensaje de cierre de Fabio y William y los clips de Lina y Jonathan, si no se alcanzaron a grabar.",
      "estado": "Hecho",
-     "nota": "La parrilla registra la grabación del 10 de diciembre."
+     "nota": "La parrilla registra la grabación del 10 de diciembre.",
+     "id": "R-2026-12-09-08",
+     "fecha_hecho": "2026-12-10"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Pedir aprobación de la parrilla de diciembre y enero y de los mensajes del 24 y del 31.",
      "estado": "En curso",
-     "nota": "El 16 dic se aprobaron el reel de Navidad y otros dos reels. Faltan las dos piezas gráficas de diciembre."
+     "nota": "El 16 dic se aprobaron el reel de Navidad y otros dos reels. Faltan las dos piezas gráficas de diciembre.",
+     "id": "R-2026-12-09-09",
+     "trello": "https://trello.com/c/655HexKH",
+     "trello_id": "6b22dded05ebb90ab8de4737"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Diseñar la pieza que comunica la política de WhatsApp.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-10",
+     "trello": "https://trello.com/c/jiJeWIuJ",
+     "trello_id": "6b22ddeecb4e4cfffa42afd5"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Bajar la prioridad de ciberseguridad hasta que Alejandro la tenga desarrollada.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-11",
+     "trello": "https://trello.com/c/k5YvVmbi",
+     "trello_id": "6b22ddefbc8273966e7b5a30"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Definir el proceso de aprobación de las piezas con los clientes que piden confidencialidad, con el semáforo de confidencialidad.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-12",
+     "trello": "https://trello.com/c/KUaGLkHC",
+     "trello_id": "6b22ddef5b9774faf97e7842"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Incluir los lives (energía y RUP) en la estrategia.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-13",
+     "trello": "https://trello.com/c/jismfpEQ",
+     "trello_id": "6b22ddf0967f9ac26ad5ccd6"
     },
     {
      "grupo": "Por confirmar",
      "responsable": "Todos",
      "tarea": "Confirmar cómo se escribe el nombre de Jonathan.",
      "estado": "Hecho",
-     "nota": "Se escribe Jonathan."
+     "nota": "Se escribe Jonathan.",
+     "id": "R-2026-12-09-14",
+     "fecha_hecho": "2026-12-16"
     },
     {
      "grupo": "Por confirmar",
      "responsable": "Todos",
      "tarea": "Confirmar las siete decisiones con las que cierra el PDF.",
      "estado": "Pendiente",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-09-15",
+     "trello": "https://trello.com/c/8a0FUizT",
+     "trello_id": "6b22ddf0edb5aab4f898a52e"
     }
    ]
   },
@@ -258,51 +342,75 @@
      "responsable": "Fabio",
      "tarea": "Consultar con el cliente si se puede contar el caso del data center; si lo aprueban, producir el contenido.",
      "estado": "Por confirmar",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-01-00",
+     "trello": "https://trello.com/c/fyuFCQtp",
+     "trello_id": "6b22ddf107ff5e89ec6cc80a"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Jonathan y Lina",
      "tarea": "Pedir permisos a los clientes para contar casos de éxito.",
      "estado": "Por confirmar",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-01-01",
+     "trello": "https://trello.com/c/ZGdVv6Gs",
+     "trello_id": "6b22ddf121615370c2717ae1"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Fabio",
      "tarea": "Confirmar si el proveedor del evento del 12 de diciembre entrega video y compartir el material.",
      "estado": "Por confirmar",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-01-02",
+     "trello": "https://trello.com/c/73PAmKYN",
+     "trello_id": "6b22ddf2259b2cab10289359"
     },
     {
      "grupo": "Inteegra",
      "responsable": "Inteegra",
      "tarea": "Proponer temas iniciales para la reunión del 9 de diciembre.",
      "estado": "Hecho",
-     "nota": "Se revisaron en la reunión del 9 de diciembre."
+     "nota": "Se revisaron en la reunión del 9 de diciembre.",
+     "id": "R-2026-12-01-03",
+     "fecha_hecho": "2026-12-09"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Ruth",
      "tarea": "Crear el grupo de WhatsApp con Miguel, Jonathan, Lina y Alejandro, y pedir acceso a LinkedIn y a la imagen de marca.",
      "estado": "Por confirmar",
-     "nota": ""
+     "nota": "",
+     "id": "R-2026-12-01-04",
+     "trello": "https://trello.com/c/2MTL3EJA",
+     "trello_id": "6b22ddf2559bb5f6a63eb0ce"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Preparar la parrilla de diciembre y el mensaje de cierre, y grabar antes del 23 de diciembre.",
      "estado": "Hecho",
-     "nota": "Parrilla creada y grabación del 10 de diciembre."
+     "nota": "Parrilla creada y grabación del 10 de diciembre.",
+     "id": "R-2026-12-01-05",
+     "fecha_hecho": "2026-12-10"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Ruth",
      "tarea": "Proponer el post de Velitas y enviarlo a Fabio y Alejandro para aprobación.",
-     "estado": "Por confirmar",
-     "nota": ""
+     "estado": "Hecho",
+     "nota": "La hoja de seguimiento de Trello registra el post de Velitas en «Hecho» (entrega 7 dic).",
+     "id": "R-2026-12-01-06",
+     "fecha_hecho": "2026-12-07"
     }
    ]
   }
- ]
+ ],
+ "trello": {
+  "tablero": "https://trello.com/b/v8pBuLWN/trafico-inteegra",
+  "pendientes": "Pendientes del tráfico semanal",
+  "completadas": "Tareas completadas del tráfico",
+  "sincronizado": "2026-12-16T18:53:00Z"
+ }
 }
