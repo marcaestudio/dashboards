@@ -550,7 +550,7 @@ const VOC_V=[
  cta:'Comentar; reconocer al equipo; contacto técnico.',
  kpi:['% de comentarios de perfiles técnicos y de operadores','Visualizaciones completas de video','Solicitudes de contacto técnico','Compartidos por el equipo con comentario'],
  pend:['Autorización del cliente para el caso del data center','Roadmap de data center','Consentimiento de imagen del personal que aparezca']},
-{id:'lina',n:'Lina Castillo',r:'Líder de contratación pública',st:'ok',
+{id:'lina',n:'Lina Castillo',r:'Gerente comercial de gobierno',st:'ok',
  terr:'La voz del sector público: Inteegra como integrador de fabricantes con experiencia en conectividad e interventoría, abierto a alianzas para procesos públicos. El objetivo planteado en la reunión es «estar en el radar».',
  aud:'Empresas que estructuran ofertas para licitaciones TIC, posibles aliados y consorcios, fabricantes con canal público, responsables TIC de entidades (con respeto a las reglas de contratación).',
  tono:'Directo, colaborativo y riguroso con los requisitos. Habla de alianzas y capacidades, nunca de procesos en curso de forma que pueda afectar la contratación.',
@@ -559,7 +559,7 @@ const VOC_V=[
  freq:'1 publicación propia al mes desde el 26 de enero + compartir con comentario las piezas de gobierno y alianzas.',
  formatos:'Post de texto + imagen; video corto de invitación a aliados.',
  parr:'ENE-07 (propia); piezas de gobierno de febrero en adelante.',
- tit:'Contratación pública en Inteegra | Integración de soluciones para el sector público | Alianzas para conectividad e interventoría TIC',
+ tit:'Gerente comercial de gobierno en Inteegra | Integración de soluciones para el sector público | Alianzas para conectividad e interventoría TIC',
  dest:'Post de alianzas (ENE-07); carrusel «¿Qué integramos en Inteegra?».',
  cta:'Mensaje directo para explorar alianzas.',
  kpi:['Mensajes directos de posibles aliados','Conexiones cualificadas de empresas del sector y fabricantes','Comentarios de empresas del sector público y TIC'],
@@ -630,7 +630,7 @@ const VOC_MAPA=()=>`<h2>Mapa de voceros: quién cubre qué conversación</h2>
       <tr><td><b>William Gutiérrez</b></td><td>Socio; CEO según su titular de LinkedIn <span class="pend">confirmar que es CEO de Inteegra</span></td><td>Rumbo de la compañía, inversión, diversificación y cultura; respaldo en operación y mantenimiento telecom, clima y fuerza y energía</td><td>Corporativo</td><td>Vocero institucional junto a Fabio</td><td><span class="ok">Perfil verificado</span></td></tr>
       <tr><td><b>Alejandro Tamayo Barrera</b></td><td>Business Development Manager; lidera la nueva línea industrial y es el contacto de Inteegra para el servicio</td><td>Transformación digital, inteligencia operacional y convergencia IT/OT en la industria</td><td>Transformación digital e inteligencia operacional en industria (líder)</td><td>Vocero especialista de mayor frecuencia; asesor de aprobación</td><td><span class="ok">Confirmado</span></td></tr>
       <tr><td><b>Jonathan Álvarez</b></td><td>Gerente de operaciones</td><td>Telecomunicaciones, NOC, data centers, ejecución y equipos técnicos</td><td>Telco y data center (líder)</td><td>Vocero de la unidad telco; valida exactitud y coordina casos de éxito</td><td><span class="ok">Confirmado</span></td></tr>
-      <tr><td><b>Lina Castillo</b></td><td>Líder de contratación pública <span class="pend">título exacto en LinkedIn por confirmar</span></td><td>Sector público, integración y alianzas para licitaciones</td><td>Contratación pública (líder)</td><td>Vocera de la unidad; valida licitaciones y requisitos</td><td><span class="ok">Confirmado</span></td></tr>
+      <tr><td><b>Lina Castillo</b></td><td>Gerente comercial de gobierno</td><td>Sector público, integración y alianzas para licitaciones</td><td>Contratación pública (líder)</td><td>Vocera de la unidad; valida licitaciones y requisitos</td><td><span class="ok">Confirmado</span></td></tr>
     </tbody>
   </table></div>
   <p class="legend">Cambio frente a la versión anterior: la energía pasa a Fabio y las telecomunicaciones quedan en Jonathan como líder de la unidad, no solo en lo operativo. Ciberseguridad sigue sin dueño confirmado; Alejandro la acompaña de forma provisional por afinidad con IT/OT. William no figura en la lista de unidades: se mantiene como vocero institucional. <span class="pend">Validar en la reunión de hoy</span></p>`;
@@ -827,7 +827,7 @@ V.calendario=()=>{
  ${temasVocero(posts)}
  <h2 style="margin-top:28px">Flujo de producción (Trello)</h2><div class="kan">${TRELLO.map(s=>`<div class="col"><h3>${s} <span class="note">${posts.filter(p=>(p.estado||'Pendiente')===s).length}</span></h3>${posts.filter(p=>(p.estado||'Pendiente')===s).map(p=>`<div class="task" data-edit="content_tasks:${esc(p._id)}"><b>${esc(p.titulo||'Sin título')}</b><br><span>${esc(p.fecha?fmtD(p.fecha):'Sin fecha')} · ${esc(p.vocero||'sin vocero')}</span></div>`).join('')}</div>`).join('')}</div>`};
 
-const TPV_G=[['inteegra','Inteegra','Página corporativa'],['socios','Fabio Cuéllar y William Gutiérrez','Socios: Fabio Cuéllar, cofundador y líder de Energía y estrategia; William Gutiérrez, CEO'],['alejandro','Alejandro Tamayo','Transformación digital e inteligencia operacional en industria'],['jonathan','Jonathan Álvarez','Telco y Data center'],['lina','Lina Castillo','Contratación pública']];
+const TPV_G=[['inteegra','Inteegra','Página corporativa'],['socios','Fabio Cuéllar y William Gutiérrez','Socios: Fabio Cuéllar, cofundador y líder de Energía y estrategia; William Gutiérrez, CEO'],['alejandro','Alejandro Tamayo','Transformación digital e inteligencia operacional en industria'],['jonathan','Jonathan Álvarez','Telco y Data center'],['lina','Lina Castillo','Gerente comercial de gobierno']];
 const TPV_FEST={'2026-12-08':'Festivo 8 dic','2026-12-25':'Festivo 25 dic','2027-01-01':'Festivo 1 ene','2027-01-11':'Festivo 11 ene'};
 const tpvOwner=p=>{const v=(p.vocero||'')+' '+(p.cuenta||'');if(/socios|William/i.test(p.vocero||''))return 'socios';if(/^Alejandro/i.test(p.vocero||''))return 'alejandro';if(/^Jonathan/i.test(p.vocero||''))return 'jonathan';if(/^Lina/i.test(p.vocero||''))return 'lina';return 'inteegra'};
 const tpvD=s=>{const d=pd(s);return d?d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()]:''};
