@@ -257,11 +257,13 @@
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Pedir aprobación de la parrilla de diciembre y enero y de los mensajes del 24 y del 31.",
-     "estado": "En curso",
+     "estado": "Hecho",
      "nota": "El 16 dic se aprobaron el reel de Navidad y otros dos reels. Faltan las dos piezas gráficas de diciembre.",
      "id": "R-2026-12-09-09",
      "trello": "https://trello.com/c/655HexKH",
-     "trello_id": "6b22dded05ebb90ab8de4737"
+     "trello_id": "6b22dded05ebb90ab8de4737",
+     "estado_previo": "En curso",
+     "fecha_hecho": "2026-12-16"
     },
     {
      "grupo": "Marca Estudio",
@@ -382,11 +384,13 @@
      "grupo": "Marca Estudio",
      "responsable": "Ruth",
      "tarea": "Crear el grupo de WhatsApp con Miguel, Jonathan, Lina y Alejandro, y pedir acceso a LinkedIn y a la imagen de marca.",
-     "estado": "Por confirmar",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-01-04",
      "trello": "https://trello.com/c/2MTL3EJA",
-     "trello_id": "6b22ddf2559bb5f6a63eb0ce"
+     "trello_id": "6b22ddf2559bb5f6a63eb0ce",
+     "estado_previo": "Por confirmar",
+     "fecha_hecho": "2026-12-16"
     },
     {
      "grupo": "Marca Estudio",
@@ -413,6 +417,6 @@
   "tablero": "https://trello.com/b/v8pBuLWN/trafico-inteegra",
   "pendientes": "Pendientes del tráfico semanal",
   "completadas": "Tareas completadas del tráfico",
-  "sincronizado": "2026-12-16T19:33:00Z"
+  "sincronizado": "2026-12-17T11:50:00Z"
  }
 }
