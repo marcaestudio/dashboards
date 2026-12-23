@@ -75,9 +75,11 @@ h3.sec::before{content:"";width:4px;height:20px;background:var(--red);border-rad
 .kpis5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
 @media(max-width:1279px){.kpis5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.kpis5{grid-template-columns:1fr}}
-.vg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
-.vg button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:4px 7px;font-size:11.5px;font-weight:600;cursor:pointer}
-.vg button[aria-pressed=true]{background:var(--side);border-color:var(--side);color:#fff}
+.pgh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-bottom:12px}.pgh h2{margin:0}
+.vg{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:4px}
+.vg button{border:0;background:none;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:600;cursor:pointer}
+.vg button:hover{background:var(--bg)}
+.vg button[aria-pressed=true]{background:var(--red);color:#fff}
 @media(min-width:1280px){.kpis5.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1480px){.kpis5.k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .km{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-height:150px;display:flex;flex-direction:column;min-width:0}
@@ -219,7 +221,7 @@ textarea.fb{width:100%;height:120px;margin-top:8px;font-size:12px}
     <div class="bar" id="barwrap"><div id="fbar"></div>
       <div class="row2"><span class="cnt" id="cnt"></span><div class="tags" id="tags"></div><button class="btn" id="clr" type="button">Limpiar filtros</button></div>
     </div>
-    <div class="pgh"><h2 id="pgt">Resumen general</h2></div>
+    <div class="pgh"><h2 id="pgt">Resumen general</h2><div class="vg" id="vg" role="group" aria-label="Ver todo, ventas o posventa"><button type="button" data-vg="">Todo</button><button type="button" data-vg="Vehículos nuevos">Ventas</button><button type="button" data-vg="Posventa">Posventa</button></div></div>
     <main>
       <section id="tA"></section>
       <section id="tB" hidden></section>
@@ -400,7 +402,7 @@ function buildA(){const el=document.getElementById('tA');
  <div class="fgroups" id="fmw"></div>
  <h3 class="sec" id="cmp">Compradores que llegaron por la pauta</h3>
  <div id="cmpw"></div>
- <h3 class="sec">Posicionamiento y comunidad</h3>
+ <h3 class="sec" id="posh">Posicionamiento y comunidad</h3>
  <div class="poscards" id="pos"></div>
  <div class="grid" style="margin-top:12px">
   ${cardH('Leads por ciudad (Top 10)','Cantidad de leads según la ciudad registrada. Clic en una barra para filtrar.','g1',6,'tall')}
@@ -426,7 +428,6 @@ function buildA(){const el=document.getElementById('tA');
  ${cardH('Inversión frente a leads por conjunto de anuncios','Cada punto es un conjunto de anuncios en un mes. A la derecha gasta más; arriba trae más leads.','l1',6)}
  ${cardH('Ventas por campaña','Ventas cerradas de cada campaña. Pase el cursor para ver conversión y costo por venta.','l2',6)}
  </div></div>`;
- el.querySelector('#k1').onclick=e=>{const b=e.target.closest('[data-vg]');if(!b)return;VG=b.dataset.vg;renderA();const n=document.querySelector(`#k1 [data-vg="${VG}"]`);if(n)n.focus()};
  el.querySelector('#fun').onclick=e=>{const r=e.target.closest('.fr');if(!r||!r.dataset.lv)return;const v=+r.dataset.lv;S.minLv=S.minLv===v?1:v;onGlobal()};
  el.querySelector('#fmw').onclick=e=>{const r=e.target.closest('.fs');if(!r)return;const b=r.dataset.b,v=+r.dataset.lv;
   if(S.camp.length===1&&S.camp[0]===b&&S.minLv===v){S.camp=[];S.minLv=1}else{S.camp=[b];S.minLv=v}onGlobal()}}
@@ -436,7 +437,7 @@ function renderFM(mr,lr){
  const G=[{n:'POSVENTA',s:'Taller y mantenimiento',h:'#E4F3FF',ic:'wrench',b:['Hino','DFSK','JAC','Mack Posventa']},{n:'NUEVAS UNIDADES',s:'Comercial',h:'#FFE7E8',ic:'car',b:['Mercedes-Benz Vans','Mack','Citroën','JAC Nuevas Unidades','DFSK Nuevas Unidades']}];
  const ST=[['Leads',0,1],['Contactados',2,3],['Con interés',3,4],['Cotización / Visita',4,5],['Cita agendada',5,6],['Ventas',6,7]];
  const GS=['#2689D4','#51C5F5','#A6DDF7','#D7EDFA'];
- document.getElementById('fmw').innerHTML=G.map(g=>`<div class="fg"><div class="fgh" style="background:${g.h}">${ico(g.ic)}${g.n}<span>(${g.s})</span></div><div class="fgb">${g.b.map(b=>{
+ document.getElementById('fmw').innerHTML=G.filter(g=>!S.tipo.length||g.b.some(b=>S.tipo.includes(TIPO[b]))).map(g=>`<div class="fg"><div class="fgh" style="background:${g.h}">${ico(g.ic)}${g.n}<span>(${g.s})</span></div><div class="fgb">${g.b.map(b=>{
   const m=metrics(mr.filter(r=>r.c===b),lr.filter(l=>l.b===b));const n=m.n;
   const w=ST.map(s=>n?Math.max(8,m.s[s[1]]/n*100):0);
   const rows=ST.map((s,i)=>{const col=i===5?'#FF101C':grad(GS,i/4),wi=w[i],wn=i<5?w[i+1]:wi*.8;const v=m.s[s[1]];
@@ -446,21 +447,20 @@ function renderFM(mr,lr){
  const POS=[['Marca','Reconocimiento de marca','mega',''],['Sedes','Reconocimiento sedes','pin',''],['Visitas al perfil','Crecimiento de comunidad','eye','Visitas al perfil y a la página'],['Eventos y activaciones','Eventos y activaciones','star','']];
  document.getElementById('pos').innerHTML=POS.map(([t,c,ic,rt])=>{const r=mr.filter(x=>x.c===c);const reach=sum(r,'reach'),fr=reach?r.reduce((a,x)=>a+x.freq*reach/reach*x.reach,0)/reach:null;
   return`<div class="pc"><h4>${ico(ic)}${t}</h4><div class="pm"><div><small>Inversión</small><b>${cop(sum(r,'spend'))}</b></div><div><small>Alcance</small><b>${n0(reach)}</b></div><div><small>Frecuencia</small><b>${dec(fr,2)}</b></div>${rt?`<div><small>${rt.split(' ').slice(0,3).join(' ')}</small><b>${n0(sum(r,'res'))}</b></div>`:'<div><small>Meses con datos</small><b>'+n0(new Set(r.map(x=>x.m)).size)+'</b></div>'}</div></div>`}).join('')}
-// Casilla «Valor de ventas»: suma las compras con valor en SAP de los leads filtrados. VG: '' todas, V venta de vehículos, P posventa.
-let VG='';
-function kmValor(lr,k){const r=lr.filter(l=>l.lv===7&&(!VG||(l.vta?l.vta.g:TIPO[l.b]==='Posventa'?'P':'V')===VG)),con=r.filter(l=>l.vta&&l.vta.v),v=con.reduce((a,l)=>a+l.vta.v,0),tot=r.length+(VG==='P'?0:k);
- return`<div class="km"><div class="kh"><span class="kt">Valor de ventas (SAP)</span><span class="ki">${ico('coin')}</span></div><div class="kv">$ ${dec(v/1e6,1)} M</div><div class="vg" role="group" aria-label="Tipo de venta">${[['','Todas'],['V','Venta'],['P','Posventa']].map(([a,t])=>`<button type="button" data-vg="${a}" aria-pressed="${VG===a}">${t}</button>`).join('')}</div><div class="kc" style="margin-top:8px"><span>${n0(con.length)} de ${n0(tot)} ventas tienen valor</span></div></div>`}
-function renderCmp(){const N=window.COMPRADORES||null,fd=d=>`${+d.slice(8)} ${(MN[+d.slice(5,7)]||'').toLowerCase()}`,ok=b=>!S.camp.length||S.camp.includes(b);
+// Casilla «Valor de ventas»: suma las compras con valor en SAP de los leads filtrados.
+function kmValor(lr,k){const r=lr.filter(l=>l.lv===7),con=r.filter(l=>l.vta&&l.vta.v),v=con.reduce((a,l)=>a+l.vta.v,0),tot=r.length+k;
+ return`<div class="km"><div class="kh"><span class="kt">Valor de ventas (SAP)</span><span class="ki">${ico('coin')}</span></div><div class="kv">$ ${dec(v/1e6,1)} M</div><div class="kf"><div class="kc"><span>${n0(con.length)} de ${n0(tot)} ventas tienen valor</span></div></div></div>`}
+function renderCmp(){const N=window.COMPRADORES||null,fd=d=>`${+d.slice(8)} ${(MN[+d.slice(5,7)]||'').toLowerCase()}`,ok=b=>!S.camp.length||S.camp.includes(b),okT=g=>!S.tipo.length||S.tipo.includes(g==='P'?'Posventa':'Vehículos nuevos');
  const sin=[];for(const b in VREP){const t=L.filter(l=>l.b===b&&l.lv===7).length;for(let i=t;i<VREP[b];i++)sin.push({g:'V',b,sin:1,e:'Venta informada · falta soporte',sum:1})}
- const all=[...VTA.filter(x=>x.b==='Citroën'),...sin,...VTA.filter(x=>x.b!=='Citroën')].filter(x=>ok(x.b));
+ const all=[...VTA.filter(x=>x.b==='Citroën'),...sin,...VTA.filter(x=>x.b!=='Citroën')].filter(x=>ok(x.b)&&okT(x.g));
  const nom=x=>x.nm?esc(x.nm):x.sin?'<b style="color:var(--redT)">Por confirmar datos de comprador</b>':N&&N[x.id]?`<b>${esc(N[x.id])}</b>`:'<span class="note">Comprador identificado (nombre reservado)</span>';
  const tb=(g,t,how)=>{const r=all.filter(x=>x.g===g);if(!r.length)return'';const c=r.filter(x=>x.sum),val=sum(c,'v');
   return`<div class="card" style="margin-bottom:12px"><h2>${t}: ${n0(c.length)} en el embudo</h2><p class="how">${how} Valor con soporte: <b>${cop(val)}</b>.</p><div class="tblw"><table><thead><tr>${['Comprador','Formulario del lead','Fecha del lead','Compró','Fecha de compra','Valor','Estado'].map((h,i)=>`<th${i===5?'':' class="l-al"'}>${h}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr><td>${nom(x)}</td><td class="l-al"><span class="dot" style="background:${CC[x.b]}"></span>${esc(x.b)}</td><td class="l-al">${x.d?fd(x.d):'Por confirmar'}</td><td class="l-al">${esc(x.q||'Por confirmar')}</td><td class="l-al">${esc(x.f||'Por confirmar')}</td><td>${x.v?cop(x.v):'Por confirmar'}</td><td class="l-al" style="white-space:normal;min-width:170px"><span class="pill ${x.k||'r'}" style="border-radius:10px">${esc(x.e)}</span></td></tr>`).join('')}</tbody></table></div></div>`};
- document.getElementById('cmpw').innerHTML=(tb('V','Vehículos','La marca es la del formulario que llenó la persona; puede haber comprado otra. Fecha de compra: pedido en SAP o nota del asesor.')+tb('P','Posventa','Compras de taller y repuestos posteriores al lead, según la facturación de SAP al 21 de diciembre.'))||'<div class="card note">Sin compradores para las marcas filtradas.</div>'}
+ document.getElementById('cmpw').innerHTML=(tb('V','Vehículos','La marca es la del formulario que llenó la persona; puede haber comprado otra. Fecha de compra: pedido en SAP o nota del asesor.')+tb('P','Posventa','Compras de taller y repuestos posteriores al lead, según la facturación de SAP al 21 de diciembre.'))||'<div class="card note">Sin compradores con los filtros actuales.</div>'}
 function renderA(){
  const mr=mRows(S),lr=lRows(S),m=metrics(mr,lr);
  document.getElementById('emptyA').innerHTML=(!mr.length&&!lr.length)?'<div class="banner">Sin resultados con los filtros actuales. Quite algún filtro o use "Limpiar filtros".</div>':(S.sede.length||S.city.length||S.tip.length||S.minLv>1||S.aut.length)?'<div class="banner">Sede, ciudad, tipificación y etapa filtran solo los leads de la hoja. La inversión de Meta no se reparte por esos campos, por eso el costo por venta usa toda la inversión de captación filtrada.</div>':'';
- const act=activeCount(mr);renderFM(mr,lr);renderCmp();
+ const act=activeCount(mr);renderFM(mr,lr);renderCmp();{const h=S.tipo.length>0&&S.tipo.every(t=>t==='Posventa'||t==='Vehículos nuevos');document.getElementById('posh').hidden=h;document.getElementById('pos').hidden=h}
  const lc=LEADC.map(c=>({c,m:metrics(mr.filter(r=>r.c===c),lr.filter(l=>l.b===c))})).filter(x=>x.m.metaLeads>0);
  const best=lc.length?lc.reduce((a,b)=>a.m.cpl<=b.m.cpl?a:b):null,worst=lc.length?lc.reduce((a,b)=>a.m.cpl>=b.m.cpl?a:b):null;
  const mv=lc.filter(x=>x.m.ventas>0).sort((a,b)=>b.m.ventas-a.m.ventas)[0];const ml=lc.slice().sort((a,b)=>b.m.lost-a.m.lost)[0];
@@ -698,6 +698,7 @@ let TAB='A';const built={};
 const gKeysH=['dates','camp'],gKeysB=['months','tipo','sede','estado','city','tip','minLv'];
 function onGlobal(){bars.forEach(b=>b.sync());render()}
 function render(){const lr=lRows(S),mr=mRows(S);
+ document.querySelectorAll('#vg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vg?S.tipo.length===1&&S.tipo[0]===b.dataset.vg:!S.tipo.length));document.getElementById('vg').hidden=TAB==='B'||TAB==='D';
  document.getElementById('cnt').textContent=`Mostrando ${n0(lr.length)} de ${n0(L.length)} leads · ${n0(mr.length)} filas de Meta`;
  renderTags(document.getElementById('tags'),S,[...gKeysH,...gKeysB],onGlobal);
  if(TAB==='A'||TAB==='R')renderA();else if(TAB==='B'){if(!built.B){buildB();built.B=1}renderB()}else if(TAB==='C'){if(!built.C){buildC();built.C=1}renderC()}else if(TAB==='D'){buildD()}
@@ -710,6 +711,7 @@ document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');i
  document.getElementById('side').classList.remove('open');render();
  if(b.dataset.go)setTimeout(()=>{const g=document.getElementById(b.dataset.go);if(g)g.scrollIntoView({behavior:'smooth',block:'start'})},120);else window.scrollTo(0,0)};
 document.getElementById('menu').onclick=()=>document.getElementById('side').classList.toggle('open');
+document.getElementById('vg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.vg;S.tipo=t?[t]:[];const ok=c=>!t||TIPO[c]===t;S.camp=S.camp.filter(ok);onGlobal()};
 document.getElementById('clr').onclick=()=>{Object.assign(S,newSt());onGlobal()};
 buildBar(document.getElementById('hf'),S,gKeysH,null,onGlobal,false);
 buildBar(document.getElementById('fbar'),S,gKeysB,null,onGlobal,false);
