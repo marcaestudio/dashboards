@@ -32,11 +32,13 @@
      "grupo": "Inteegra",
      "responsable": "Lina",
      "tarea": "Pasar el reel de Navidad al chat de líderes para que lo repliquen en LinkedIn y en los estados de WhatsApp de los celulares corporativos (prueba piloto).",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-01",
      "trello": "https://trello.com/c/TeaAVgZT",
-     "trello_id": "6b22dda77d7b3b48949276b6"
+     "trello_id": "6b22dda77d7b3b48949276b6",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-23"
     },
     {
      "grupo": "Marca Estudio",
@@ -52,21 +54,25 @@
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Agregar la descripción al video de Jonathan y revisar los cortes donde parece mirar hacia un lado.",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-03",
      "trello": "https://trello.com/c/NSXZ6P9d",
-     "trello_id": "6b22dda85a83ed77bc37173f"
+     "trello_id": "6b22dda85a83ed77bc37173f",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-23"
     },
     {
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Mostrar por el grupo las dos piezas gráficas de Navidad antes de publicarlas.",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-04",
      "trello": "https://trello.com/c/EVQQt8pC",
-     "trello_id": "6b22dda954557ca7a045773e"
+     "trello_id": "6b22dda954557ca7a045773e",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-23"
     },
     {
      "grupo": "Marca Estudio",
@@ -92,11 +98,13 @@
      "grupo": "Marca Estudio",
      "responsable": "Marca Estudio",
      "tarea": "Tomar una foto de la interacción en LinkedIn a hoy y mostrar el comparativo en cada reunión, empezando el 23 dic.",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-07",
      "trello": "https://trello.com/c/hFESP0gZ",
-     "trello_id": "6b22ddaaa587b85a1a4af2d4"
+     "trello_id": "6b22ddaaa587b85a1a4af2d4",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-23"
     },
     {
      "grupo": "Marca Estudio",
@@ -112,11 +120,13 @@
      "grupo": "Inteegra",
      "responsable": "Alejandro y Fabio",
      "tarea": "Definir el tema del primer podcast o live.",
-     "estado": "Pendiente",
+     "estado": "Hecho",
      "nota": "",
      "id": "R-2026-12-16-09",
      "trello": "https://trello.com/c/ZUM0pv0V",
-     "trello_id": "6b22ddab6e96c8289b00ceac"
+     "trello_id": "6b22ddab6e96c8289b00ceac",
+     "estado_previo": "Pendiente",
+     "fecha_hecho": "2026-12-23"
     },
     {
      "grupo": "Inteegra",
@@ -417,6 +427,6 @@
   "tablero": "https://trello.com/b/v8pBuLWN/trafico-inteegra",
   "pendientes": "Pendientes del tráfico semanal",
   "completadas": "Tareas completadas del tráfico",
-  "sincronizado": "2026-12-17T11:50:00Z"
+  "sincronizado": "2026-12-23T18:52:00Z"
  }
 }
