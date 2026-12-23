@@ -160,7 +160,7 @@ th.sortable{cursor:pointer}
 .q .tr i{display:block;height:100%;background:var(--blue)}
 .q .v{font-weight:700;font-variant-numeric:tabular-nums}
 .pill{display:inline-flex;gap:4px;align-items:center;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
-.pill.g{background:#E3F5EC;color:var(--greenT)}.pill.r{background:#FFE7E8;color:var(--redT)}.pill.n{background:#EEF2F6;color:var(--tx2)}
+.pill.y{background:#FFF3D1;color:#6B4E00}.pill.g{background:#E3F5EC;color:var(--greenT)}.pill.r{background:#FFE7E8;color:var(--redT)}.pill.n{background:#EEF2F6;color:var(--tx2)}
 .cmpbtn{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .cb{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;display:flex;align-items:center}
 .cb[aria-pressed=true]{background:var(--side);color:#fff;border-color:var(--side)}
@@ -257,7 +257,7 @@ const RULES0={tip:{'No contesta':2,'Errado':2,'Número no disponible':2,'Duplica
 const RF={tip:'Tipificación',proc:'Proceso',et:'Etapa',et2:'Etapa 2 (solo Citroën)'};
 // ---------- Compradores (23-dic-2026) ----------
 // VREP: total de ventas informado por el cliente para una marca. Las que no tienen comprador identificado se suman al embudo sin asignarlas a un lead.
-// VTA: g=grupo (V vehículos, P posventa), b=marca del lead, d=fecha del lead, city/tip=ayudan a ubicar el lead en la hoja, q=compra, f=fecha de compra, v=valor COP, sum=1 suma al embudo.
+// VTA: g=tipo de campaña del lead (V vehículos, P posventa), b=marca del lead, d=fecha del lead, city/tip=ayudan a ubicar el lead en la hoja, q=compra, f=fecha de compra, v=valor COP, sum=1 suma al embudo, no=1 solo coincide el nombre (decisión del usuario, 23-dic-2026: también suma).
 const VREP={'Citroën':8};
 const VTA=[
  {id:'v1',g:'V',b:'Citroën',d:'2026-08-13',tip:'Interesado',q:'DFSK C35 Cargo · Fontibón',f:'31 ago',v:83790000,e:'Confirmada',k:'g',sum:1},
@@ -275,10 +275,10 @@ const VTA=[
  {id:'p5',g:'P',b:'Hino',d:'2026-09-03',city:'bogota',tip:'No interesado',q:'Repuestos',f:'21 y 24 oct',v:969040,e:'Ya era cliente',k:'g',sum:1},
  {id:'p6',g:'P',b:'Hino',d:'2026-10-19',city:'bogota',tip:'Interesado',q:'Repuestos',f:'25 nov',v:867520,e:'Ya era cliente',k:'g',sum:1},
  {id:'p7',g:'P',b:'DFSK',d:'2026-10-22',city:'ibague',q:'Repuestos',f:'28 oct y 23 nov',v:321200,e:'Ya era cliente',k:'g',sum:1},
- {id:'p8',g:'P',b:'Hino',d:'2026-10-23',q:'Mantenimiento',f:'1 dic',v:750184,e:'Identidad por confirmar · no suma al embudo',k:'n'},
- {id:'p9',g:'P',b:'Mack',d:'2026-07-24',q:'Repuesto',f:'27 nov',v:431200,e:'Identidad por confirmar · no suma al embudo',k:'n'},
- {id:'p10',g:'P',b:'DFSK',d:'2026-10-06',q:'Repuesto',f:'4 dic',v:35000,e:'Identidad por confirmar · no suma al embudo',k:'n'},
- {id:'p11',g:'P',b:'DFSK',d:'2026-10-06',q:'Repuesto',f:'4 nov',v:34700,e:'Identidad por confirmar · no suma al embudo',k:'n'},
+ {id:'p8',g:'P',b:'Hino',d:'2026-10-23',city:'bogota',tip:'Cita agendada',q:'Mantenimiento',f:'1 dic',v:750184,e:'Coincide el nombre',k:'y',no:1,sum:1},
+ {id:'p9',g:'V',b:'Mack',d:'2026-07-24',city:'duitama',tip:'Asignado',q:'Repuesto (no vehículo)',f:'27 nov',v:431200,e:'Coincide el nombre',k:'y',no:1,sum:1},
+ {id:'p10',g:'P',b:'DFSK',d:'2026-10-06',city:'bogota',tip:'No contesta',q:'Repuesto',f:'4 dic',v:35000,e:'Coincide el nombre',k:'y',no:1,sum:1},
+ {id:'p11',g:'P',b:'DFSK',d:'2026-10-06',city:'bogota',tip:'No contesta',q:'Repuesto',f:'4 nov',v:34700,e:'Coincide el nombre',k:'y',no:1,sum:1},
  {id:'p12',g:'P',b:'Hino',d:'2026-07-31',nm:'Registro marcado «Venta» en la hoja',q:'Sin compra registrada',f:'Sin dato',e:'Parece de prueba · ya sumaba al embudo',sum:1}];
 let VSIN=[];
 function markVentas(){L.forEach(l=>{delete l.vta});const nz=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),used=new Set();VSIN=[];
@@ -453,10 +453,10 @@ function kmValor(lr,k){const r=lr.filter(l=>l.lv===7),con=r.filter(l=>l.vta&&l.v
 function renderCmp(){const N=window.COMPRADORES||null,fd=d=>`${+d.slice(8)} ${(MN[+d.slice(5,7)]||'').toLowerCase()}`,ok=b=>!S.camp.length||S.camp.includes(b),okT=g=>!S.tipo.length||S.tipo.includes(g==='P'?'Posventa':'Vehículos nuevos');
  const sin=[];for(const b in VREP){const t=L.filter(l=>l.b===b&&l.lv===7).length;for(let i=t;i<VREP[b];i++)sin.push({g:'V',b,sin:1,e:'Venta informada · falta soporte',sum:1})}
  const all=[...VTA.filter(x=>x.b==='Citroën'),...sin,...VTA.filter(x=>x.b!=='Citroën')].filter(x=>ok(x.b)&&okT(x.g));
- const nom=x=>x.nm?esc(x.nm):x.sin?'<b style="color:var(--redT)">Por confirmar datos de comprador</b>':N&&N[x.id]?`<b>${esc(N[x.id])}</b>`:'<span class="note">Comprador identificado (nombre reservado)</span>';
+ const nom=x=>x.nm?esc(x.nm):x.sin?'<b style="color:var(--redT)">Por confirmar datos de comprador</b>':N&&N[x.id]?`<b>${esc(N[x.id])}</b>`:`<span class="note">${x.no?'Posible comprador':'Comprador identificado'} (nombre reservado)</span>`;
  const tb=(g,t,how)=>{const r=all.filter(x=>x.g===g);if(!r.length)return'';const c=r.filter(x=>x.sum),val=sum(c,'v');
   return`<div class="card" style="margin-bottom:12px"><h2>${t}: ${n0(c.length)} en el embudo</h2><p class="how">${how} Valor con soporte: <b>${cop(val)}</b>.</p><div class="tblw"><table><thead><tr>${['Comprador','Formulario del lead','Fecha del lead','Compró','Fecha de compra','Valor','Estado'].map((h,i)=>`<th${i===5?'':' class="l-al"'}>${h}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr><td>${nom(x)}</td><td class="l-al"><span class="dot" style="background:${CC[x.b]}"></span>${esc(x.b)}</td><td class="l-al">${x.d?fd(x.d):'Por confirmar'}</td><td class="l-al">${esc(x.q||'Por confirmar')}</td><td class="l-al">${esc(x.f||'Por confirmar')}</td><td>${x.v?cop(x.v):'Por confirmar'}</td><td class="l-al" style="white-space:normal;min-width:170px"><span class="pill ${x.k||'r'}" style="border-radius:10px">${esc(x.e)}</span></td></tr>`).join('')}</tbody></table></div></div>`};
- document.getElementById('cmpw').innerHTML=(tb('V','Vehículos','La marca es la del formulario que llenó la persona; puede haber comprado otra. Fecha de compra: pedido en SAP o nota del asesor.')+tb('P','Posventa','Compras de taller y repuestos posteriores al lead, según la facturación de SAP al 21 de diciembre.'))||'<div class="card note">Sin compradores con los filtros actuales.</div>'}
+ document.getElementById('cmpw').innerHTML=(tb('V','Campañas de vehículos','La marca es la del formulario que llenó la persona; puede haber comprado otra. Fecha de compra: pedido en SAP o nota del asesor.')+tb('P','Campañas de posventa','Compras de taller y repuestos posteriores al lead, según la facturación de SAP al 21 de diciembre.'))||'<div class="card note">Sin compradores con los filtros actuales.</div>'}
 function renderA(){
  const mr=mRows(S),lr=lRows(S),m=metrics(mr,lr);
  document.getElementById('emptyA').innerHTML=(!mr.length&&!lr.length)?'<div class="banner">Sin resultados con los filtros actuales. Quite algún filtro o use "Limpiar filtros".</div>':(S.sede.length||S.city.length||S.tip.length||S.minLv>1||S.aut.length)?'<div class="banner">Sede, ciudad, tipificación y etapa filtran solo los leads de la hoja. La inversión de Meta no se reparte por esos campos, por eso el costo por venta usa toda la inversión de captación filtrada.</div>':'';
