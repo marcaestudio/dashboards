@@ -75,6 +75,11 @@ h3.sec::before{content:"";width:4px;height:20px;background:var(--red);border-rad
 .kpis5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
 @media(max-width:1279px){.kpis5{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:767px){.kpis5{grid-template-columns:1fr}}
+.vg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.vg button{border:1px solid var(--bd);background:#fff;border-radius:999px;padding:4px 7px;font-size:11.5px;font-weight:600;cursor:pointer}
+.vg button[aria-pressed=true]{background:var(--side);border-color:var(--side);color:#fff}
+@media(min-width:1280px){.kpis5.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1480px){.kpis5.k6{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .km{background:var(--surface);border:1px solid var(--bd);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;min-height:150px;display:flex;flex-direction:column;min-width:0}
 .km .kh{display:flex;align-items:center;gap:10px}
 .km .kt{font-size:13px;font-weight:600;color:var(--tx2)}
@@ -274,10 +279,10 @@ const VTA=[
  {id:'p11',g:'P',b:'DFSK',d:'2026-10-06',q:'Repuesto',f:'4 nov',v:34700,e:'Identidad por confirmar · no suma al embudo',k:'n'},
  {id:'p12',g:'P',b:'Hino',d:'2026-07-31',nm:'Registro marcado «Venta» en la hoja',q:'Sin compra registrada',f:'Sin dato',e:'Parece de prueba · ya sumaba al embudo',sum:1}];
 let VSIN=[];
-function markVentas(){const nz=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),used=new Set();VSIN=[];
+function markVentas(){L.forEach(l=>{delete l.vta});const nz=t=>String(t??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),used=new Set();VSIN=[];
  VTA.filter(x=>x.sum).forEach(x=>{const day=L.filter(l=>l.b===x.b&&l.d===x.d&&!used.has(l.id));if(!day.length){VSIN.push(x.id);return}
   const pt=l=>(l.lv===7?4:0)+(x.city!=null&&nz(l.city)===x.city?2:0)+(x.tip&&l.tip===x.tip?1:0);
-  const l=day.reduce((a,b)=>pt(b)>pt(a)?b:a);used.add(l.id);l.lv=7;l.lost=false})}
+  const l=day.reduce((a,b)=>pt(b)>pt(a)?b:a);used.add(l.id);l.lv=7;l.lost=false;l.vta=x})}
 let RULES=JSON.parse(JSON.stringify(RULES0)),VENTA_COMPRA=false;
 const LOST=new Set(['No interesado','Errado','Duplicado','Ya compró','Compró en otro concesionario','Compró otro vehículo','Número no disponible','Reportado']);
 function calcLv(){L.forEach(l=>{let v=1;for(const f of Object.keys(RF)){const x=l[f];if(x!=null&&RULES[f][x]!=null)v=Math.max(v,RULES[f][x])}
@@ -385,7 +390,7 @@ function spark(vals,labels){const mx=Math.max(1e-9,...vals.map(v=>v||0));const l
  return `<svg width="76" height="36" viewBox="0 0 76 36" role="img" aria-label="Evolución mensual">${vals.map((v,i)=>{const h=Math.max(2,(v||0)/mx*32);return `<rect x="${i*19+2}" y="${34-h}" width="14" height="${h}" rx="3" fill="${i===li?'#2689D4':'#A6DDF7'}"><title>${labels[i]}: ${v==null?'–':dec(v,v<1&&v>0?3:0)}</title></rect>`}).join('')}</svg>`}
 function buildA(){const el=document.getElementById('tA');
  el.innerHTML=`<div id="emptyA"></div>
- <div id="vRes"><div class="kpis5" id="k1"></div>
+ <div id="vRes"><div class="kpis5 k6" id="k1"></div>
  <div class="grid" style="margin-top:12px">
   <div class="card s7"><h2>Leads por mes</h2><p class="how">Leads registrados en la hoja (área) frente a los clientes potenciales que reporta Meta (línea punteada). ${PARTIAL?MF[PARTIAL]+" es parcial (1 al "+CUTD+"). ":""}Clic en un mes para filtrar.</p><div class="ch h335" id="ml"></div></div>
   <div class="card s5"><h2>Distribución de inversión por tipo de campaña</h2><p class="how">Participación de cada tipo en la inversión de Meta, en pesos colombianos. Clic en un segmento para filtrar.</p><div class="ch h335" id="dn"></div></div>
@@ -421,6 +426,7 @@ function buildA(){const el=document.getElementById('tA');
  ${cardH('Inversión frente a leads por conjunto de anuncios','Cada punto es un conjunto de anuncios en un mes. A la derecha gasta más; arriba trae más leads.','l1',6)}
  ${cardH('Ventas por campaña','Ventas cerradas de cada campaña. Pase el cursor para ver conversión y costo por venta.','l2',6)}
  </div></div>`;
+ el.querySelector('#k1').onclick=e=>{const b=e.target.closest('[data-vg]');if(!b)return;VG=b.dataset.vg;renderA();const n=document.querySelector(`#k1 [data-vg="${VG}"]`);if(n)n.focus()};
  el.querySelector('#fun').onclick=e=>{const r=e.target.closest('.fr');if(!r||!r.dataset.lv)return;const v=+r.dataset.lv;S.minLv=S.minLv===v?1:v;onGlobal()};
  el.querySelector('#fmw').onclick=e=>{const r=e.target.closest('.fs');if(!r)return;const b=r.dataset.b,v=+r.dataset.lv;
   if(S.camp.length===1&&S.camp[0]===b&&S.minLv===v){S.camp=[];S.minLv=1}else{S.camp=[b];S.minLv=v}onGlobal()}}
@@ -440,6 +446,10 @@ function renderFM(mr,lr){
  const POS=[['Marca','Reconocimiento de marca','mega',''],['Sedes','Reconocimiento sedes','pin',''],['Visitas al perfil','Crecimiento de comunidad','eye','Visitas al perfil y a la página'],['Eventos y activaciones','Eventos y activaciones','star','']];
  document.getElementById('pos').innerHTML=POS.map(([t,c,ic,rt])=>{const r=mr.filter(x=>x.c===c);const reach=sum(r,'reach'),fr=reach?r.reduce((a,x)=>a+x.freq*reach/reach*x.reach,0)/reach:null;
   return`<div class="pc"><h4>${ico(ic)}${t}</h4><div class="pm"><div><small>Inversión</small><b>${cop(sum(r,'spend'))}</b></div><div><small>Alcance</small><b>${n0(reach)}</b></div><div><small>Frecuencia</small><b>${dec(fr,2)}</b></div>${rt?`<div><small>${rt.split(' ').slice(0,3).join(' ')}</small><b>${n0(sum(r,'res'))}</b></div>`:'<div><small>Meses con datos</small><b>'+n0(new Set(r.map(x=>x.m)).size)+'</b></div>'}</div></div>`}).join('')}
+// Casilla «Valor de ventas»: suma las compras con valor en SAP de los leads filtrados. VG: '' todas, V venta de vehículos, P posventa.
+let VG='';
+function kmValor(lr,k){const r=lr.filter(l=>l.lv===7&&(!VG||(l.vta?l.vta.g:TIPO[l.b]==='Posventa'?'P':'V')===VG)),con=r.filter(l=>l.vta&&l.vta.v),v=con.reduce((a,l)=>a+l.vta.v,0),tot=r.length+(VG==='P'?0:k);
+ return`<div class="km"><div class="kh"><span class="kt">Valor de ventas (SAP)</span><span class="ki">${ico('coin')}</span></div><div class="kv">$ ${dec(v/1e6,1)} M</div><div class="vg" role="group" aria-label="Tipo de venta">${[['','Todas'],['V','Venta'],['P','Posventa']].map(([a,t])=>`<button type="button" data-vg="${a}" aria-pressed="${VG===a}">${t}</button>`).join('')}</div><div class="kc" style="margin-top:8px"><span>${n0(con.length)} de ${n0(tot)} ventas tienen valor</span></div></div>`}
 function renderCmp(){const N=window.COMPRADORES||null,fd=d=>`${+d.slice(8)} ${(MN[+d.slice(5,7)]||'').toLowerCase()}`,ok=b=>!S.camp.length||S.camp.includes(b);
  const sin=[];for(const b in VREP){const t=L.filter(l=>l.b===b&&l.lv===7).length;for(let i=t;i<VREP[b];i++)sin.push({g:'V',b,sin:1,e:'Venta informada · falta soporte',sum:1})}
  const all=[...VTA.filter(x=>x.b==='Citroën'),...sin,...VTA.filter(x=>x.b!=='Citroën')].filter(x=>ok(x.b));
@@ -465,6 +475,7 @@ function renderA(){
   km('Leads en la hoja',n0(m.n),'bars',x=>x.n)+
   km('Costo por lead (CPL)',mil(m.cpl),'tag',x=>x.cpl,false,true)+
   km('Ventas (cierre)',n0(m.ventas),'target',x=>x.ventas)+
+  kmValor(lr,ventasSinLead(lr))+
   km('Tasa de conversión',pct(m.conv),'user',x=>x.conv,true)+
   km('Inversión Meta Ads',mil(m.spend),'coin',x=>x.spend);
  document.getElementById('k2').innerHTML=
